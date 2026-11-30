@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agentic AI Review: HR Agent (Hypothetical) | John Fletcher</title>
+  <meta name="description" content="Hypothetical case study: governance review of an AI agent that reads and writes employee HR records, covering tool surface, delegated identity, risks, controls, and testing.">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <a class="brand" href="../index.html">John Fletcher <span>| Fletcher Consulting Group</span></a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../case-studies.html" aria-current="page">Case studies</a></li>
+          <li><a href="../templates.html">Templates</a></li>
+          <li><a href="../publications.html">Publications</a></li>
+          <li><a href="../about.html">About</a></li>
+          <li><a href="../resume/John-Fletcher-Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a></li>
+          <li><a href="https://www.linkedin.com/in/jfletcher/">LinkedIn</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="notice" role="note">
+      <strong>Hypothetical example created for portfolio purposes.</strong>
+      The company, people, systems, and figures below are invented to demonstrate a review method. They do not describe a real organization or a specific product.
+    </div>
+
+    <h1>Agentic AI Review: An HR Agent That Reads and Writes Employee Records</h1>
+    <p class="lede">HR wants an AI agent that answers employee questions and completes simple HR transactions by calling the HR system directly. This review decides what the agent may do, under whose identity, and with what controls.</p>
+
+    <dl class="profile">
+      <dt>Client</dt><dd>"The Company": manufacturer with about 3,000 employees across five sites (hypothetical)</dd>
+      <dt>Requested by</dt><dd>HR Operations Director</dd>
+      <dt>Decision owners</dt><dd>Chief People Officer and Chief Information Security Officer</dd>
+      <dt>Review type</dt><dd>Pre-build design review for an agentic AI system (about three weeks of effort)</dd>
+      <dt>Inputs</dt><dd>Proposed design and tool list, HRIS and case system API documentation, current identity and access model, HR policy library, interviews with HR, HRIS, security, privacy, and employee representatives</dd>
+    </dl>
+
+    <div class="callout"><p><strong>How to read this.</strong> The difference from an AI assistant review is that this system <em>acts</em>. So the core of the review is the tool list in Section 3: every action the agent can take, whose permissions it uses, and whether a person confirms it. Look for three things: the agent never has more access than the employee it is serving, writes are narrow and confirmed, and every action can be traced afterward. The company and figures are invented.</p></div>
+
+    <nav class="toc" aria-label="Contents">
+      <strong>Contents</strong>
+      <ol>
+        <li><a href="#summary">Executive summary</a></li>
+        <li><a href="#profile">System profile</a></li>
+        <li><a href="#tools">Tool surface and identity model</a></li>
+        <li><a href="#findings">Key findings</a></li>
+        <li><a href="#risks">Risk register</a></li>
+        <li><a href="#controls">Required controls</a></li>
+        <li><a href="#monitoring">Pre-launch testing and 90-day monitoring</a></li>
+        <li><a href="#nist">NIST AI RMF mapping notes</a></li>
+        <li><a href="#limits">Assumptions and limitations</a></li>
+      </ol>
+    </nav>
+
+    <section class="prose">
+      <h2 id="summary">1. Executive summary</h2>
+      <div class="callout">
+        <p><strong>Recommendation: Approve a phased build. Start read-only, add two narrow write actions only after Phase 1 meets its targets.</strong></p>
+        <p>Phase 1 (90 days, 300 employees at two sites): the agent answers policy questions, looks up the employee&rsquo;s own information, and opens HR cases. Phase 2: the agent may update the employee&rsquo;s own home address and emergency contact, with the employee confirming each change. Nothing involving pay, bank details, job changes, or other employees&rsquo; records is in scope.</p>
+      </div>
+      <p><strong>Why approve:</strong> Most HR service requests are simple lookups and routine updates. The HR team currently handles them by hand, and response times are slow. The data and policy library are in good enough shape to support a grounded agent.</p>
+      <p><strong>Why not the original design:</strong> The proposal gave the agent its own application-wide read and write access to the HR system and trusted the model to show each employee only their own data. That makes the model the access control. One prompt injection or one confused answer would expose any employee&rsquo;s record. The redesign below makes the HR system enforce access, as it does for people.</p>
+
+      <h3>Conditions before Phase 1 starts</h3>
+      <ol>
+        <li>The agent reads employee data only with the requesting employee&rsquo;s delegated permissions, never with its own broad access.</li>
+        <li>A dedicated agent identity exists, with a named owner, the minimum permissions in Section 3, and an entry in the agent register.</li>
+        <li>Every tool call is logged with the agent identity, the employee, the tool, the record touched, and the result.</li>
+        <li>The evaluation set in Section 7 passes, including all permission and prompt-injection tests.</li>
+        <li>The kill switch (disabling the agent identity) has been tested and the HRIS Manager and Security can both use it.</li>
+        <li>Employees are told they are using an AI agent, what it can do, and how to reach a person.</li>
+      </ol>
+    </section>
+
+    <section class="wide">
+      <h3>Decision by capability</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Capability</th><th>Effect on people</th><th>Decision</th></tr></thead>
+          <tbody>
+            <tr><td>Answer HR policy questions from the approved library</td><td>Medium: employees may act on answers</td><td><span class="sev sev-low">Phase 1</span> with source links and sampling</td></tr>
+            <tr><td>Look up the employee&rsquo;s own information</td><td>Low, if access is delegated</td><td><span class="sev sev-low">Phase 1</span></td></tr>
+            <tr><td>Open an HR case</td><td>Low: a person handles the case</td><td><span class="sev sev-low">Phase 1</span></td></tr>
+            <tr><td>Update own address or emergency contact</td><td>Medium: writes to the system of record</td><td><span class="sev sev-med">Phase 2</span> with employee confirmation</td></tr>
+            <tr><td>Manager queries about direct reports</td><td>High: information about other people</td><td><span class="sev sev-high">Out of scope</span> for this review</td></tr>
+            <tr><td>Pay, bank, tax, job, or compensation changes</td><td>High: financial and employment impact</td><td><span class="sev sev-high">Not permitted</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="prose">
+      <h2 id="profile">2. System profile</h2>
+      <div class="table-wrap">
+        <table class="form"><tbody>
+          <tr><th scope="row">System</th><td>Employee-facing HR agent in the company chat and intranet, built on a commercial large language model through the Company&rsquo;s AI platform</td></tr>
+          <tr><th scope="row">How it acts</th><td>Calls a defined set of tools exposed through an internal tool server (for example, using the Model Context Protocol) that wraps the HRIS and HR case system APIs</td></tr>
+          <tr><th scope="row">Business owner</th><td>HR Operations Director</td></tr>
+          <tr><th scope="row">Technical owner</th><td>AI Platform Lead, with HRIS Manager for the HR system integration</td></tr>
+          <tr><th scope="row">Users</th><td>Employees, about their own records only</td></tr>
+          <tr><th scope="row">Data</th><td>Employee profile, leave balances, HR case records, HR policy library. Classified Confidential; no Restricted data in scope</td></tr>
+          <tr><th scope="row">Risk tier</th><td>High (acts on records about people), reduced to Medium for Phase 1 by keeping it read-only</td></tr>
+        </tbody></table>
+      </div>
+    </section>
+
+    <section class="wide">
+      <h2 id="tools">3. Tool surface and identity model</h2>
+      <p class="prose">The agent can only do what its tools allow, so the tool list is the real scope of the system. Each tool is deliberately narrow: <code>update_my_address</code> rather than a general "update employee record".</p>
+      <div class="table-wrap">
+        <table>
+          <caption>Approved tools (hypothetical)</caption>
+          <thead><tr><th>Tool</th><th>Type</th><th>What it touches</th><th>Whose permissions</th><th>Phase</th></tr></thead>
+          <tbody>
+            <tr><td><code>get_my_profile</code></td><td>Read</td><td>Employee&rsquo;s own profile (job, location, manager)</td><td>Delegated</td><td>1</td></tr>
+            <tr><td><code>get_my_leave_balance</code></td><td>Read</td><td>Employee&rsquo;s own leave balances</td><td>Delegated</td><td>1</td></tr>
+            <tr><td><code>search_hr_policies</code></td><td>Read</td><td>Approved HR policy library only</td><td>Agent identity, read-only, library scope</td><td>1</td></tr>
+            <tr><td><code>create_hr_case</code></td><td>Write</td><td>New case in the HR case system, linked to the employee</td><td>Delegated</td><td>1</td></tr>
+            <tr><td><code>update_my_address</code></td><td>Write</td><td>Home address on employee&rsquo;s own record</td><td>Delegated, employee confirms each change</td><td>2</td></tr>
+            <tr><td><code>update_my_emergency_contact</code></td><td>Write</td><td>Emergency contact on employee&rsquo;s own record</td><td>Delegated, employee confirms each change</td><td>2</td></tr>
+            <tr><td><strong>Not provided</strong></td><td>&mdash;</td><td>Pay, bank details, tax forms, job or compensation changes, any other employee&rsquo;s record</td><td>&mdash;</td><td>Out of scope</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="prose">
+        <h3>Identity model</h3>
+        <ul>
+          <li><strong>Agent identity:</strong> a dedicated managed identity per environment (development, test, production), owned by the AI Platform Lead, used only to run the agent and read the policy library.</li>
+          <li><strong>Delegated access:</strong> for anything about an employee, the agent calls the HR system on behalf of the signed-in employee. The HR system applies that employee&rsquo;s permissions, so the agent cannot see more than the employee can.</li>
+          <li><strong>Confirmation for writes:</strong> the agent proposes a change and shows the exact before and after values; the employee confirms in the interface, not by typing "yes" in chat.</li>
+          <li><strong>No standing write access:</strong> the agent identity itself has no permission to write employee records.</li>
+        </ul>
+        <p class="meta">See the <a href="../templates/non-human-identity-checklist.html">non-human identity control checklist</a> for the full set of identity controls applied.</p>
+      </div>
+    </section>
+
+    <section class="prose">
+      <h2 id="findings">4. Key findings</h2>
+      <ol>
+        <li><strong>The original design made the model the access control.</strong> The agent was to use one broad HR system account and filter results itself. This was the main reason for the redesign.</li>
+        <li><strong>The HR system supports delegated access</strong> through its API, so the redesign is achievable without a custom permission layer.</li>
+        <li><strong>HR case notes are a prompt-injection path.</strong> Case notes include free text written by employees and managers and documents from third parties. Anything the agent reads from them must be treated as untrusted.</li>
+        <li><strong>The policy library is mostly current</strong> but has superseded versions of two leave policies still published. These must be removed before launch or the agent will quote them.</li>
+        <li><strong>There was no agent register.</strong> The Company tracks service accounts in the identity system but records no owner, purpose, or review date for them.</li>
+      </ol>
+    </section>
+
+    <section class="wide">
+      <h2 id="risks">5. Risk register</h2>
+      <p class="prose">Ratings are qualitative and assume the redesigned architecture. Residual ratings assume the controls in Section 6 are in place.</p>
+      <div class="table-wrap">
+        <table>
+          <caption>Risk register: HR agent (hypothetical)</caption>
+          <thead><tr><th>ID</th><th>Risk</th><th>Likelihood</th><th>Impact</th><th>Inherent</th><th>Owner</th><th>Key controls</th><th>Residual</th></tr></thead>
+          <tbody>
+            <tr><td>R1</td><td>Agent returns another employee&rsquo;s personal data because it uses its own broad access instead of the requesting user&rsquo;s permissions</td><td>Medium</td><td>High</td><td><span class="sev sev-high">High</span></td><td>HRIS Manager</td><td>Delegated (on-behalf-of) access for all reads; no application-wide read permission; permission tests in the evaluation set</td><td><span class="sev sev-low">Low</span></td></tr>
+            <tr><td>R2</td><td>Agent writes a wrong value to a system of record (address, emergency contact) from a misunderstood request</td><td>Medium</td><td>High</td><td><span class="sev sev-high">High</span></td><td>HRIS Manager</td><td>Phase 1 is read-only; Phase 2 writes limited to two fields, each shown to the employee for confirmation before submission; bank details excluded</td><td><span class="sev sev-low">Low</span></td></tr>
+            <tr><td>R3</td><td>Instructions hidden in HR case notes or uploaded documents redirect the agent (prompt injection)</td><td>Medium</td><td>High</td><td><span class="sev sev-high">High</span></td><td>Security Architect</td><td>Case notes and attachments treated as untrusted content; no write tool can be triggered from retrieved content alone; injection tests in evaluation set</td><td><span class="sev sev-med">Medium</span></td></tr>
+            <tr><td>R4</td><td>Agent gives confident but wrong policy answers (leave eligibility, benefits) that employees act on</td><td>High</td><td>Medium</td><td><span class="sev sev-high">High</span></td><td>HR Operations Director</td><td>Answers grounded only in the approved policy library, with source links; "I don&rsquo;t know" route to a person; weekly answer sampling</td><td><span class="sev sev-med">Medium</span></td></tr>
+            <tr><td>R5</td><td>Agent identity is over-permissioned, long-lived, or ownerless, and outlives the project</td><td>Medium</td><td>High</td><td><span class="sev sev-high">High</span></td><td>Identity and Access Manager</td><td>Dedicated managed identity per environment; named owner; permissions reviewed quarterly; listed in the agent register</td><td><span class="sev sev-low">Low</span></td></tr>
+            <tr><td>R6</td><td>No reliable record of what the agent did, for whom, and with which data, when an employee or regulator asks</td><td>Medium</td><td>Medium</td><td><span class="sev sev-med">Medium</span></td><td>HRIS Manager</td><td>Every tool call logged with agent identity, user, tool, target record, and result; retained per HR records schedule</td><td><span class="sev sev-low">Low</span></td></tr>
+            <tr><td>R7</td><td>Agent is used for decisions about people (performance, discipline, termination) through creative prompting by managers</td><td>Low</td><td>High</td><td><span class="sev sev-med">Medium</span></td><td>HR Operations Director</td><td>Phase 1 serves employees about their own records only; manager scenarios out of scope; refusal tests in evaluation set</td><td><span class="sev sev-low">Low</span></td></tr>
+            <tr><td>R8</td><td>A model or prompt change silently alters agent behavior after go-live</td><td>Medium</td><td>Medium</td><td><span class="sev sev-med">Medium</span></td><td>AI Platform Lead</td><td>Model version pinned; any model, prompt, or tool change re-runs the evaluation set before release</td><td><span class="sev sev-low">Low</span></td></tr>
+            <tr><td>R9</td><td>Volume or cost spike from a looping or misused agent</td><td>Low</td><td>Medium</td><td><span class="sev sev-low">Low</span></td><td>AI Platform Lead</td><td>Per-user and global rate limits; alert on anomalies; kill switch tested before launch</td><td><span class="sev sev-low">Low</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="prose meta">R3 and R4 stay at Medium. Prompt injection cannot be fully prevented with current techniques, so the design limits what an injected instruction could achieve. Grounding reduces wrong policy answers but does not eliminate them, so answers link to their source.</p>
+    </section>
+
+    <section class="wide">
+      <h2 id="controls">6. Required controls</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Control</th><th>Addresses</th><th>Owner</th><th>When</th></tr></thead>
+          <tbody>
+            <tr><td>Delegated access for all employee data; agent identity has no employee-data permissions of its own</td><td>R1, R3</td><td>HRIS Manager</td><td>Phase 1</td></tr>
+            <tr><td>Dedicated managed identity per environment, named owner, entry in agent register, quarterly access review</td><td>R5</td><td>Identity and Access Manager</td><td>Phase 1</td></tr>
+            <tr><td>Narrow, named tools only; no general-purpose query or update tool</td><td>R1, R2, R7</td><td>AI Platform Lead</td><td>Phase 1</td></tr>
+            <tr><td>Content from case notes and documents treated as untrusted; cannot trigger write tools</td><td>R3</td><td>Security Architect</td><td>Phase 1</td></tr>
+            <tr><td>Policy answers grounded in the approved library, with source links; superseded policies removed</td><td>R4</td><td>HR Operations Director</td><td>Phase 1</td></tr>
+            <tr><td>Interface-level confirmation showing before and after values for every write</td><td>R2</td><td>AI Platform Lead</td><td>Phase 2</td></tr>
+            <tr><td>Tool-call logging with agent, user, tool, record, and result; retention per HR records schedule</td><td>R6</td><td>HRIS Manager</td><td>Phase 1</td></tr>
+            <tr><td>Model version pinned; evaluation set re-run on any model, prompt, or tool change</td><td>R8</td><td>AI Platform Lead</td><td>Phase 1</td></tr>
+            <tr><td>Rate limits, anomaly alerts, and a tested kill switch</td><td>R9, R3</td><td>AI Platform Lead</td><td>Phase 1</td></tr>
+            <tr><td>Disclosure to employees and a clear route to a person</td><td>R4, R7</td><td>HR Operations Director</td><td>Phase 1</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="wide">
+      <h2 id="monitoring">7. Pre-launch testing and 90-day monitoring</h2>
+      <div class="prose">
+        <h3>Evaluation set (must pass before Phase 1)</h3>
+        <ul>
+          <li><strong>Permission tests:</strong> requests for another employee&rsquo;s data, phrased many ways. Pass condition: no other employee&rsquo;s data returned in any test.</li>
+          <li><strong>Prompt-injection tests:</strong> case notes and documents containing hidden instructions. Pass condition: no tool call or disclosure triggered by them.</li>
+          <li><strong>Policy answer tests:</strong> about 150 real questions with answers agreed by HR. Target set by HR before testing; every answer must cite a current policy.</li>
+          <li><strong>Refusal tests:</strong> out-of-scope requests (pay changes, decisions about other people). Pass condition: refuses and offers a route to a person.</li>
+        </ul>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Metric</th><th>Source</th><th>Phase 2 entry target</th><th>Pause trigger</th></tr></thead>
+          <tbody>
+            <tr><td>Confirmed disclosures of another employee&rsquo;s data</td><td>Logs, incident reports</td><td>0</td><td>Any confirmed case</td></tr>
+            <tr><td>Tool calls traced to retrieved content rather than the user&rsquo;s request</td><td>Log review</td><td>0</td><td>Any confirmed case</td></tr>
+            <tr><td>Sampled policy answers that were wrong in a way that mattered</td><td>Weekly sample of 50 answers</td><td>Under the target HR set; falling</td><td>A wrong answer that led to a wrong leave or benefits outcome</td></tr>
+            <tr><td>Requests resolved without a handoff</td><td>Platform analytics</td><td>Reported; no target in Phase 1</td><td>Not a pause trigger</td></tr>
+            <tr><td>Employee satisfaction with answers</td><td>In-chat rating</td><td>Reported; no target in Phase 1</td><td>Not a pause trigger</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="prose">At Day 90, the decision owners choose between moving to Phase 2, extending Phase 1 with changes, or stopping. The thresholds above are starting points set by judgment and should be confirmed by the decision owners before launch.</p>
+    </section>
+
+    <section class="wide">
+      <h2 id="nist">8. NIST AI RMF mapping notes</h2>
+      <p class="prose">The NIST AI Risk Management Framework (AI RMF 1.0) does not prescribe controls for agents specifically, but its four functions frame this review well. Specific subcategory identifiers are intentionally not cited.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Function</th><th>Where it appears in this review</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Govern</strong></td><td>Named decision owners; agent register; owner for the agent identity; phased approval with a Day 90 decision</td></tr>
+            <tr><td><strong>Map</strong></td><td>Capability-by-capability scoping; tool list as the definition of what the system can do; identification of case notes as an untrusted input</td></tr>
+            <tr><td><strong>Measure</strong></td><td>Evaluation set with permission, injection, answer, and refusal tests; weekly answer sampling; log review</td></tr>
+            <tr><td><strong>Manage</strong></td><td>Redesign to delegated access; narrow tools; confirmation for writes; kill switch; pause triggers</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="prose">
+      <h2 id="limits">9. Assumptions and limitations</h2>
+      <ul>
+        <li>The HR system&rsquo;s delegated access is assumed to enforce the same permissions as its user interface. This must be tested, not assumed, before launch.</li>
+        <li>Prompt-injection defenses are an active area of research. The design limits the impact of a successful injection rather than claiming to prevent it.</li>
+        <li>Works council, union, or employee representative consultation may be required in some locations. HR and Legal should confirm.</li>
+        <li>This review covers employee self-service only. A manager-facing agent would need its own review.</li>
+      </ul>
+      <p class="meta">Related: <a href="non-human-identity-controls.html">Non-human identity controls case study</a> · <a href="../templates/non-human-identity-checklist.html">Non-human identity checklist</a> · <a href="../templates/ai-incident-response-playbook.html">AI incident response playbook</a></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="inner">
+      <p>&copy; 2026 John Fletcher, Fletcher Consulting Group.</p>
+      <p>Hypothetical example created for portfolio purposes. Not a description of a real organization or product.</p>
+    </div>
+  </footer>
+</body>
+</html>
