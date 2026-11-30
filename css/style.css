@@ -245,3 +245,14 @@ nav.toc ol { margin: 0.25rem 0 0; padding-left: 1.25rem; }
   h2 { break-after: avoid; }
   tr { break-inside: avoid; }
 }
+
+/* ---------- Excerpts ---------- */
+blockquote.excerpt {
+  margin: 0 0 1.5rem;
+  padding: 0.25rem 1.25rem;
+  border-left: 4px solid var(--accent);
+  background: var(--surface);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  color: var(--text);
+}
+blockquote.excerpt p { margin: 0.75rem 0; }
