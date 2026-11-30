@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lab architecture blueprint | John Fletcher</title>
+  <meta name="description" content="Real lab work: the governed data flow in an Azure and Microsoft 365 lab tenant, from ingest to AI grounding, with live and deferred controls.">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <a class="brand" href="../index.html">John Fletcher <span>| Fletcher Consulting Group</span></a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../case-studies.html">Case studies</a></li>
+          <li><a href="../lab.html" aria-current="page">Hands-on lab</a></li>
+          <li><a href="../templates.html">Templates</a></li>
+          <li><a href="../publications.html">Publications</a></li>
+          <li><a href="../about.html">About</a></li>
+          <li><a href="../resume/John-Fletcher-Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a></li>
+          <li><a href="https://www.linkedin.com/in/jfletcher/">LinkedIn</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="notice" role="note">
+      <strong>Real lab work.</strong>
+      Built and tested by me in my own Azure and Microsoft 365 Business Premium lab tenant, a personal environment for learning and teaching. It is single-user and holds synthetic sample data only, so identities are simulated where noted. Resource names, IDs, the tenant domain, and the region are replaced with placeholders such as <code>&lt;function-app&gt;</code>. Status reflects my build records as of September 2026, not a live audit.
+    </div>
+    <div class="prose">
+      <h1>Lab architecture blueprint</h1>
+      <p class="lede">The end-to-end governed data flow in the lab, across structured sources (SQL and the data lake) and unstructured sources (SharePoint): discover, classify, protect, secure access, and ground AI.</p>
+      <div class="callout"><p><strong>How to read this.</strong> Read top to bottom as the life of HR data in the lab. The status column separates what is live from what is pending or deferred. The final table lists enterprise controls I designed but did not deploy, mostly for licensing or cost reasons. Deferred does not mean missing.</p></div>
+    </div>
+    <section class="wide">
+      <div class="table-wrap"><table><caption>Governed data flow, as documented September 2026</caption>
+        <thead><tr><th>Stage</th><th>Service</th><th>In the lab</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>1. Ingest and discover</td><td>SharePoint (Microsoft 365)</td><td>Governed library <code>&lt;governed-library&gt;</code>: 7 documents, 5 jurisdictions, 4 tiers, managed-metadata columns</td><td><span class="sev sev-low">Live</span></td></tr>
+          <tr><td class="blank"></td><td>Logic Apps</td><td><code>&lt;sync-logic-app&gt;</code>: SharePoint to data lake sync with managed identity and <code>Sites.Selected</code></td><td><span class="sev sev-low">Live</span></td></tr>
+          <tr><td class="blank"></td><td>Azure SQL Database</td><td>Structured HR source records. Employee ID joins to the document metadata.</td><td><span class="sev sev-low">Live</span></td></tr>
+          <tr><td class="blank"></td><td>Azure Data Lake Storage Gen2</td><td><code>&lt;storage-account&gt;</code>: bronze, silver, and gold layers, plus synced documents and metadata</td><td><span class="sev sev-low">Live</span></td></tr>
+          <tr><td>2. Classify and tag</td><td>Microsoft Purview Data Map</td><td>Pay-as-you-go scan <code>&lt;scan-name&gt;</code>: 66 of 128 columns classified, about half by built-in and half by custom classifiers</td><td><span class="sev sev-low">Live</span></td></tr>
+          <tr><td class="blank"></td><td>Purview sensitivity labels</td><td>Public, Internal, Confidential, Restricted (high-water mark). Published; tenant file labeling enabled in September 2026.</td><td><span class="sev sev-med">Pending</span> Applying to documents</td></tr>
+          <tr><td>3. Protect and retain</td><td>Purview data lifecycle management</td><td>HR records retention label applied to the 2 genuine HR records</td><td><span class="sev sev-low">Live</span></td></tr>
+          <tr><td class="blank"></td><td>Purview DLP</td><td>Defined as the next phase</td><td><span class="sev sev-med">Pending</span> Not started</td></tr>
+          <tr><td>4. Secure access</td><td>Microsoft Entra ID</td><td>Role-based access, Conditional Access with MFA, least privilege</td><td><span class="sev sev-low">Live</span></td></tr>
+          <tr><td class="blank"></td><td>Entra Agent ID (preview)</td><td>A non-human identity for the agent, with a named human sponsor separate from the owner</td><td><span class="sev sev-low">Live</span></td></tr>
+          <tr><td class="blank"></td><td>Managed identities and Key Vault</td><td>No stored secrets for pipelines and services; soft-delete and purge protection on</td><td><span class="sev sev-low">Live</span></td></tr>
+          <tr><td>5. Ground and serve AI</td><td>Azure AI Search</td><td>Knowledge bases over policies, document content, and document metadata</td><td><span class="sev sev-low">Live</span></td></tr>
+          <tr><td class="blank"></td><td>Microsoft Foundry</td><td>Content filter <code>&lt;content-filter&gt;</code>; agent <code>&lt;hr-agent&gt;</code> with the web tool removed</td><td><span class="sev sev-low">Live</span></td></tr>
+          <tr><td class="blank"></td><td>Retrieval trimming</td><td><code>&lt;function-app&gt;</code>: trims by role before the model (<a href="secure-rag-trimming.html">details</a>)</td><td><span class="sev sev-low">Live</span> Simulated identity</td></tr>
+          <tr><td>Across all stages</td><td>Azure Monitor and Log Analytics</td><td>Diagnostic and access audit logs (<code>&lt;core-workspace&gt;</code>); separate audit workspace for trimming decisions</td><td><span class="sev sev-low">Live</span></td></tr>
+          <tr><td class="blank"></td><td>Azure Policy</td><td>Required tags; remediate first; blocks untagged deployments</td><td><span class="sev sev-low">Live</span></td></tr>
+          <tr><td class="blank"></td><td>Defender for Cloud (free tier), Azure DevOps</td><td>Security posture; CI/CD and documentation repository</td><td><span class="sev sev-low">Live</span></td></tr>
+          <tr><td class="blank"></td><td>Cost Management</td><td>Budget <code>&lt;budget-name&gt;</code> at about $45 a month</td><td><span class="sev sev-low">Live</span></td></tr>
+          <tr><td class="blank"></td><td>Power BI</td><td>Operational dashboards; not included in Business Premium</td><td><span class="sev sev-none">Deferred</span></td></tr>
+        </tbody>
+      </table></div>
+
+      <div class="table-wrap"><table><caption>Designed, not deployed</caption>
+        <thead><tr><th>Enterprise control</th><th>Why deferred</th></tr></thead>
+        <tbody>
+          <tr><td>Private endpoints</td><td>Cost and setup</td></tr>
+          <tr><td>Defender for Cloud paid plans</td><td>Cost</td></tr>
+          <tr><td>Break-glass admin account</td><td>Free; not yet built</td></tr>
+          <tr><td>DLP policies (Exchange, SharePoint, OneDrive)</td><td>Next phase</td></tr>
+          <tr><td>Foundry and Purview interaction DLP</td><td>Pay-as-you-go and Owner role; hard to show single-user</td></tr>
+          <tr><td>Disposition review, adaptive scopes, server-side auto-labeling</td><td>E5 or add-on</td></tr>
+          <tr><td>Copilot native grounding</td><td>Paid add-on</td></tr>
+          <tr><td>HR system events triggering retention</td><td>Build effort</td></tr>
+          <tr><td>Single-region consolidation and paired DR</td><td>Rebuild effort</td></tr>
+          <tr><td>Analytics layer (Power BI, Fabric)</td><td>Licensing</td></tr>
+        </tbody>
+      </table></div>
+
+    </section>
+    <div class="prose">
+      <p class="meta">Region and resource names are placeholders. Status is from my build records, not a live audit; I confirm each item in the portal before demonstrating it.</p>
+      <p><a href="../lab.html">Back to Hands-on lab</a></p>
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="inner">
+      <p>&copy; 2026 John Fletcher, Fletcher Consulting Group.</p>
+      <p>Lab pages describe real work in a single-user lab tenant with synthetic sample data. Resource names, IDs, and the region are replaced with placeholders.</p>
+    </div>
+  </footer>
+</body>
+</html>

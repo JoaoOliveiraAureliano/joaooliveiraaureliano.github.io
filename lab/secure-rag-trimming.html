@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Secure-RAG access trimming | John Fletcher</title>
+  <meta name="description" content="Real lab work: an Azure Function that trims documents by role before retrieval reaches the model, with an audit record per decision.">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <a class="brand" href="../index.html">John Fletcher <span>| Fletcher Consulting Group</span></a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../case-studies.html">Case studies</a></li>
+          <li><a href="../lab.html" aria-current="page">Hands-on lab</a></li>
+          <li><a href="../templates.html">Templates</a></li>
+          <li><a href="../publications.html">Publications</a></li>
+          <li><a href="../about.html">About</a></li>
+          <li><a href="../resume/John-Fletcher-Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a></li>
+          <li><a href="https://www.linkedin.com/in/jfletcher/">LinkedIn</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="notice" role="note">
+      <strong>Real lab work.</strong>
+      Built and tested by me in my own Azure and Microsoft 365 Business Premium lab tenant, a personal environment for learning and teaching. It is single-user and holds synthetic sample data only, so identities are simulated where noted. Resource names, IDs, the tenant domain, and the region are replaced with placeholders such as <code>&lt;function-app&gt;</code>. Status reflects my build records as of September 2026, not a live audit.
+    </div>
+    <div class="prose">
+      <h1>Secure-RAG access trimming</h1>
+      <p class="lede">Microsoft Copilot honors sensitivity labels and permissions natively. A non-Microsoft AI model does not. To ground such a model on governed data safely, the access check has to be rebuilt in the retrieval layer. I built that layer and proved it with two roles.</p>
+      <div class="callout"><p><strong>How to read this.</strong> The first half is what I deployed and tested. The second half is the repeatable pattern, which is what transfers to a real organization. Watch for the honest boundary: the role is passed in the request because the lab has one user. Production would use real Entra ID identity.</p></div>
+      <h2 id="principle">The principle</h2>
+      <p>Enforce authorization <em>before</em> retrieval returns content to the model, not after. Retrieval, not generation, is the security enforcement point. If filtering happens late, the sensitive content has already been pulled into the prompt.</p>
+
+      <h2 id="as-built">As built in the lab (September 2026)</h2>
+      <p><strong>Status:</strong> <span class="sev sev-low">Live</span> Built and proven. No stored credentials. Every decision audited.</p>
+    </div>
+    <section class="wide">
+      <div class="table-wrap"><table><caption>The deployed request path</caption>
+        <thead><tr><th>Step</th><th>Component</th><th>What it does</th></tr></thead>
+        <tbody>
+          <tr><td>1. Request</td><td>HTTP call to the function</td><td>A question plus the caller’s role: HR-Authorized, Manager, or General-Employee. The role is simulated because the lab is single-user.</td></tr>
+          <tr><td>2. Read metadata</td><td>Data lake (<code>&lt;storage-account&gt;</code>)</td><td>The function reads the live document metadata table using its managed identity, which holds the Storage Blob Data Reader role on the lake.</td></tr>
+          <tr><td>3. Authorize</td><td>Azure Function (<code>&lt;function-app&gt;</code>), Flex Consumption plan</td><td>Compares each document’s classification tier with the tiers the role may see, from a small access policy file. Unknown tier or role is denied (fail closed).</td></tr>
+          <tr><td>4. Withhold</td><td>Same function</td><td>Removes documents the role may not see before anything is handed on. Restricted content never enters the model’s context for an unauthorized role.</td></tr>
+          <tr><td>5. Pass permitted</td><td>Agent or model</td><td>Grounds only on permitted documents. Runs beside the existing classification-aware agent, so both approaches can be shown together.</td></tr>
+          <tr><td>6. Audit</td><td>Application Insights to a dedicated Log Analytics workspace (<code>&lt;audit-workspace&gt;</code>)</td><td>Writes one record per decision to a custom table, queryable in KQL.</td></tr>
+        </tbody>
+      </table></div>
+
+    </section>
+    <div class="prose">
+      <h3 id="proof">Proof: same question, two roles</h3>
+      <p>The question asked for a summary of a sample employee’s performance improvement plan (PIP), a Restricted document.</p>
+    </div>
+    <section class="wide">
+      <div class="table-wrap"><table>
+        <thead><tr><th>Role</th><th>Documents permitted</th><th>Trimmed</th><th>Result</th></tr></thead>
+        <tbody>
+          <tr><td>HR-Authorized</td><td>7 of 7</td><td>0</td><td>Authorized for every tier, including the Restricted PIP.</td></tr>
+          <tr><td>General-Employee</td><td>5 of 7 (Internal and Public only)</td><td>2</td><td>The Restricted PIP and a Confidential UK document were withheld before the model.</td></tr>
+        </tbody>
+      </table></div>
+
+    </section>
+    <div class="prose">
+      <p>Each audit record holds the role, the query, the retrieved document and chunk IDs, every enforcement action with its reason, and the final response. I queried the records live in KQL.</p>
+      <div class="callout"><p><strong>Note on the EU AI Act, Article 12.</strong> Article 12 requires high-risk AI systems to automatically record events (logs) over their lifetime so that their operation can be traced. It does not list specific fields. Logging the retrieved document and chunk IDs, each enforcement action, and the final response is my design choice for meeting that kind of traceability duty in a retrieval system. The application date for the high-risk obligations has been changed by a later amendment, so I do not state a date here. For current dates and their verification status, see the <a href="http://hiag.online/regulatory-tracker.html" target="_blank" rel="noopener">HIAG AI Rules Tracker</a>. Verify current status before relying on any date.</p></div>
+
+      <h3 id="boundaries">Honest boundaries</h3>
+      <ul>
+        <li>Identity is simulated. The role is sent in the request because the tenant has one user. Production would pass real Entra ID identity and use the Azure AI Search security filter on a <code>group_ids</code> field. The logic is the same; the identity is real.</li>
+        <li>Classification tier stands in for group membership in the lab.</li>
+        <li>The function key was rotated after testing.</li>
+        <li>The build hit two governance-policy blocks: a resource created without required tags, and a workspace the platform created automatically. I fixed both by complying with the policy, not by weakening it.</li>
+      </ul>
+
+
+      <h2 id="pattern">The repeatable pattern</h2>
+      <p>The correct order is enforce, then retrieve, then generate.</p>
+      <ol>
+        <li><strong>User query and identity.</strong> The caller and their role or groups.</li>
+        <li><strong>Identity validation.</strong> Confirm who is asking, using a real Entra ID token in production.</li>
+        <li><strong>Authorization filter.</strong> Trim documents to what the caller may see. This is the enforcement point.</li>
+        <li><strong>Similarity search.</strong> Retrieve only from the authorized scope.</li>
+        <li><strong>Model.</strong> Sees only permitted content. It cannot leak what it never received.</li>
+      </ol>
+      <div class="notice" role="note"><strong>The anti-pattern.</strong> Query, search, retrieve everything, filter afterward, then call the model. By the time the filter runs, sensitive chunks have already been retrieved and may already be in the prompt. Late filtering is not enforcement.</div>
+      <h3 id="build">How to build it on Azure</h3>
+      <ul>
+        <li><strong>Security filters in Azure AI Search.</strong> Each document carries a filterable <code>group_ids</code> field, and each query filters on the caller’s groups. Microsoft documents this approach for security trimming; check the current Azure AI Search documentation for the options available to you.</li>
+        <li><strong>A retrieval layer</strong> (a function or service) applies the filter before the model, keyed on the caller’s real identity.</li>
+        <li><strong>Fail closed.</strong> An unknown tier or identity is denied. A security control should never fail open.</li>
+        <li><strong>Managed identity</strong> to read the governed source, with no stored secrets.</li>
+        <li><strong>An audit record per decision</strong>, kept where it can be queried.</li>
+      </ul>
+
+      <h3 id="cornerstones">What this pattern satisfies</h3>
+      <ul>
+        <li><strong>Enforce at retrieval, before the model.</strong> The only safe enforcement point.</li>
+        <li><strong>Traceability.</strong> The audit trail is a compliance artifact, not just a log. See the Article 12 note above.</li>
+        <li><strong>Govern by policy at the platform.</strong> Policy that requires tags at creation catches even resources the platform creates on its own.</li>
+      </ul>
+
+      <p>The governance role is to specify this control, prove it works, and audit it, then work with engineering to connect it to real identity at scale.</p>
+      <p><a href="../lab.html">Back to Hands-on lab</a></p>
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="inner">
+      <p>&copy; 2026 John Fletcher, Fletcher Consulting Group.</p>
+      <p>Lab pages describe real work in a single-user lab tenant with synthetic sample data. Resource names, IDs, and the region are replaced with placeholders.</p>
+    </div>
+  </footer>
+</body>
+</html>

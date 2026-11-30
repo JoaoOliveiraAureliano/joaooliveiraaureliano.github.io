@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unstructured content to AI-ready | John Fletcher</title>
+  <meta name="description" content="Real lab work: a governed SharePoint library synced to a data lake with managed identity, and a classification-aware AI agent.">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <a class="brand" href="../index.html">John Fletcher <span>| Fletcher Consulting Group</span></a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../case-studies.html">Case studies</a></li>
+          <li><a href="../lab.html" aria-current="page">Hands-on lab</a></li>
+          <li><a href="../templates.html">Templates</a></li>
+          <li><a href="../publications.html">Publications</a></li>
+          <li><a href="../about.html">About</a></li>
+          <li><a href="../resume/John-Fletcher-Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a></li>
+          <li><a href="https://www.linkedin.com/in/jfletcher/">LinkedIn</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="notice" role="note">
+      <strong>Real lab work.</strong>
+      Built and tested by me in my own Azure and Microsoft 365 Business Premium lab tenant, a personal environment for learning and teaching. It is single-user and holds synthetic sample data only, so identities are simulated where noted. Resource names, IDs, the tenant domain, and the region are replaced with placeholders such as <code>&lt;function-app&gt;</code>. Status reflects my build records as of September 2026, not a live audit.
+    </div>
+    <div class="prose">
+      <h1>Unstructured content to AI-ready</h1>
+      <p class="lede">Most sensitive information lives in documents, not database columns. This work takes a governed SharePoint library and makes it usable by an AI agent without losing track of how each document is classified.</p>
+      <div class="callout"><p><strong>How to read this.</strong> Look at the two decisions near the end. The agent tells users how a document is classified but does not pretend that is access control, and governance metadata lives in its own layer instead of being written into every document.</p></div>
+      <h2 id="library">The governed library</h2>
+      <p>A SharePoint document library (<code>&lt;governed-library&gt;</code>) uses a governed content model: a Term Store and managed-metadata columns. Each of 7 sample documents carries a required Classification Tier (Public, Internal, Confidential, Restricted) and one or more of 5 jurisdictions.</p>
+      <h2 id="sync">Sync to the data lake with no stored credentials</h2>
+      <p><strong>Status:</strong> <span class="sev sev-low">Live</span> Runs monthly and on demand.</p>
+      <ul>
+        <li>A Consumption Logic App (<code>&lt;sync-logic-app&gt;</code>) copies the library to Azure Data Lake Storage Gen2 (<code>&lt;storage-account&gt;</code>).</li>
+        <li>It calls Microsoft Graph with a system-assigned managed identity. Its permission is <code>Sites.Selected</code>, granted to one site only.</li>
+        <li>It copies all 7 documents and writes a metadata table with file name, classification, jurisdiction, retention tag, employee ID, and item ID. The employee ID joins documents to structured HR records.</li>
+        <li>On Business Premium, this is the no-extra-cost stand-in for a SharePoint connector that needs a higher tier.</li>
+      </ul>
+
+      <h2 id="agent">A classification-aware agent</h2>
+      <p><strong>Status:</strong> <span class="sev sev-low">Live</span> Verified with three test questions.</p>
+      <ul>
+        <li>A Microsoft Foundry agent (<code>&lt;hr-agent&gt;</code>) is grounded on three Azure AI Search knowledge bases: HR policies, document content, and document metadata.</li>
+        <li>The metadata knowledge base is kept separate from the content base, so each can be versioned and rebuilt on its own.</li>
+        <li>Three test questions (a policy question, a question about a Restricted document, and “which documents are Restricted?”) were each answered from the right source. Answers drawn from Restricted content carried a classification disclaimer.</li>
+      </ul>
+
+      <h2 id="decisions">Decisions</h2>
+      <h3>Awareness with a disclaimer, not a prompt-level refusal</h3>
+      <p>The agent discloses a document’s classification but still returns the content. Telling the model to refuse in its instructions was rejected as false security, because instructions can be bypassed. I use an honest three-rung ladder:</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Rung</th><th>What it is</th><th>Lab status</th></tr></thead>
+        <tbody>
+          <tr><td>1. Awareness</td><td>The agent states the classification and a disclaimer. Advisory only.</td><td><span class="sev sev-low">Live</span></td></tr>
+          <tr><td>2. Retrieval trimming</td><td>Content the caller may not see is removed before the model. Real enforcement.</td><td><span class="sev sev-low">Live</span> Built later with simulated identity (<a href="secure-rag-trimming.html">see page</a>)</td></tr>
+          <tr><td>3. Native honoring</td><td>Microsoft Copilot honors labels and permissions in place.</td><td><span class="sev sev-none">Deferred</span> Paid add-on</td></tr>
+        </tbody>
+      </table></div>
+
+      <h3>Governance metadata in its own layer</h3>
+      <p>An earlier plan injected a classification header into each document. I dropped it. It added nothing the metadata knowledge base did not already provide, and rewriting every source document does not scale to millions of files. Governance metadata belongs in a separate, queryable layer that is joined at retrieval.</p>
+      <h2 id="lesson">Lesson: configuration drifts</h2>
+      <p>Between sessions, the content knowledge base silently detached from the agent. Nothing failed loudly; answers just got worse. I re-attached it and added a check. Verify that an agent’s knowledge sources are still attached. Do not assume they persist.</p>
+      <p><a href="../lab.html">Back to Hands-on lab</a></p>
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="inner">
+      <p>&copy; 2026 John Fletcher, Fletcher Consulting Group.</p>
+      <p>Lab pages describe real work in a single-user lab tenant with synthetic sample data. Resource names, IDs, and the region are replaced with placeholders.</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hands-on lab | John Fletcher</title>
+  <meta name="description" content="Real governance controls built and tested by John Fletcher in his own Azure and Microsoft 365 lab tenant: secure-RAG trimming, label audit, AI gateway design, and visuals.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <a class="brand" href="index.html">John Fletcher <span>| Fletcher Consulting Group</span></a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="case-studies.html">Case studies</a></li>
+          <li><a href="lab.html" aria-current="page">Hands-on lab</a></li>
+          <li><a href="templates.html">Templates</a></li>
+          <li><a href="publications.html">Publications</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="resume/John-Fletcher-Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a></li>
+          <li><a href="https://www.linkedin.com/in/jfletcher/">LinkedIn</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="prose">
+      <h1>Hands-on lab</h1>
+      <p class="lede">Case studies show how I think. This section shows what I have built. These are real controls, configured and tested in my own Azure and Microsoft 365 tenant.</p>
+      <div class="callout"><p><strong>How to read this.</strong> Unlike the hypothetical and anonymized case studies, everything here is my own hands-on work. The tenant is a personal lab: single-user, Microsoft 365 Business Premium, a self-imposed budget of about $45 a month, and synthetic sample data (7 HR documents across 5 jurisdictions and 4 classification tiers). Each page says what was built, what was only designed, and where the lab stops short of production. Resource names and IDs are replaced with placeholders such as <code>&lt;storage-account&gt;</code>.</p></div>
+      <h2 id="what">What the lab covers</h2>
+      <ul>
+        <li>Identity, data infrastructure, Purview governance, an AI agent, security operations, and cost controls (the foundation)</li>
+        <li>Unstructured content governance, carried through to an AI agent that knows each document’s classification</li>
+        <li>Access trimming at the retrieval layer, so a model never receives what the caller may not see</li>
+        <li>An AI gateway design for governing AI traffic, kept as a design on cost grounds</li>
+        <li>Data loss prevention is defined as the next phase and has not been started</li>
+      </ul>
+
+      <h2 id="pages">Pages</h2>
+    </div>
+    <div class="cards">
+      <article class="card">
+        <div class="tag">Built and proven</div>
+        <h3><a href="lab/secure-rag-trimming.html">Secure-RAG access trimming</a></h3>
+        <p>An Azure Function removes documents a role may not see before anything reaches the model, and writes an audit record for every decision. Same question, two roles: 7 of 7 documents versus 5 of 7.</p>
+      </article>
+      <article class="card">
+        <div class="tag">Built</div>
+        <h3><a href="lab/unstructured-to-ai-ready.html">Unstructured content to AI-ready</a></h3>
+        <p>A governed SharePoint library synced to a data lake with no stored credentials, plus a separate metadata layer that makes an AI agent classification-aware.</p>
+      </article>
+      <article class="card">
+        <div class="tag">Finding and fix</div>
+        <h3><a href="lab/purview-label-audit.html">Labels published, never applied</a></h3>
+        <p>A Purview audit found four sensitivity labels published to every user and applied to nothing. What was wrong, how it was fixed, and the lesson: verify, don’t assume.</p>
+      </article>
+      <article class="card">
+        <div class="tag">Design only</div>
+        <h3><a href="lab/ai-gateway-design.html">AI gateway governance</a></h3>
+        <p>An Azure API Management GenAI gateway design that governs model, MCP, and agent traffic in one place. Kept as a design because the cheapest suitable tier exceeds the lab’s budget.</p>
+      </article>
+      <article class="card">
+        <div class="tag">Visual</div>
+        <h3><a href="lab/architecture-blueprint.html">Lab architecture blueprint</a></h3>
+        <p>The end-to-end governed data flow: ingest, classify, protect, secure access, and ground AI, with what is live and what is deferred.</p>
+      </article>
+      <article class="card">
+        <div class="tag">Visual</div>
+        <h3><a href="lab/data-element-lifecycle.html">Data element lifecycle</a></h3>
+        <p>Two private data elements, a structured SSN and an unstructured PDF, followed from creation to disposal.</p>
+      </article>
+      <article class="card">
+        <div class="tag">Visual</div>
+        <h3><a href="lab/data-source-onboarding-runbook.html">Data source onboarding runbook</a></h3>
+        <p>The ordered steps to bring a new structured or unstructured source under governance, with cost and audit gates at every phase.</p>
+      </article>
+    </div>
+    <div class="prose">
+      <h2 id="principles">Three working principles from the lab</h2>
+      <ul>
+        <li><strong>Retrieval is the enforcement point.</strong> For an AI that does not honor Microsoft sensitivity labels natively, access must be enforced before retrieval hands content to the model.</li>
+        <li><strong>Verify, don’t assume.</strong> Published is not applied, and attached today is not attached tomorrow. Check the live state.</li>
+        <li><strong>Govern what you didn’t know was created.</strong> Platforms create supporting resources automatically. Policy that requires tags at creation catches them.</li>
+      </ul>
+
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="inner">
+      <p>&copy; 2026 John Fletcher, Fletcher Consulting Group.</p>
+      <p>Lab pages describe real work in a single-user lab tenant with synthetic sample data. Resource names, IDs, and the region are replaced with placeholders.</p>
+    </div>
+  </footer>
+</body>
+</html>

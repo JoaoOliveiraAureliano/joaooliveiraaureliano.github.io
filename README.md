@@ -10,6 +10,8 @@ Every case study is labeled at the top as either **hypothetical** or **anonymize
 |---|---|
 | `index.html` | Home page: short bio and links to case studies, templates, resume, and LinkedIn |
 | `case-studies.html` | Index of all case studies, with a note on how to read them |
+| `lab.html` | Hands-on lab index: real work built in John's own Azure and Microsoft 365 lab tenant (sanitized placeholders) |
+| `lab/*.html` | Lab pages: secure-RAG trimming, unstructured-to-AI-ready, Purview label audit, AI gateway design, architecture blueprint, data element lifecycle, onboarding runbook |
 | `templates.html` | Index of all templates and checklists |
 | `publications.html` | The AI Governance Playbook: description, contents, excerpt, and free PDF download |
 | `downloads/AI_Governance_Playbook_Fletcher_2026-11.pdf` | The AI Governance Playbook, free edition (CC BY-NC 4.0) |
@@ -41,6 +43,10 @@ Every case study is labeled at the top as either **hypothetical** or **anonymize
 | `.nojekyll` | Tells GitHub Pages to serve files as-is |
 
 No build step, frameworks, or external dependencies. Templates print cleanly (navigation is hidden in print view), so they can be saved as PDF from the browser.
+
+## Lab pages
+
+Lab pages describe real work in a single-user lab tenant with synthetic data. Replace tenant domain, resource names, IDs, script names, and region with placeholders such as `<function-app>`. Do not state EU AI Act dates; point to the HIAG AI Rules Tracker instead.
 
 ## Anonymization rule
 

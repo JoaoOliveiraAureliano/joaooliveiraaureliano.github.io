@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Data source onboarding runbook | John Fletcher</title>
+  <meta name="description" content="Real lab work: a step-by-step runbook for bringing a new structured or unstructured data source under governance, with cost and audit gates.">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <a class="brand" href="../index.html">John Fletcher <span>| Fletcher Consulting Group</span></a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../case-studies.html">Case studies</a></li>
+          <li><a href="../lab.html" aria-current="page">Hands-on lab</a></li>
+          <li><a href="../templates.html">Templates</a></li>
+          <li><a href="../publications.html">Publications</a></li>
+          <li><a href="../about.html">About</a></li>
+          <li><a href="../resume/John-Fletcher-Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a></li>
+          <li><a href="https://www.linkedin.com/in/jfletcher/">LinkedIn</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="notice" role="note">
+      <strong>Real lab work.</strong>
+      Built and tested by me in my own Azure and Microsoft 365 Business Premium lab tenant, a personal environment for learning and teaching. It is single-user and holds synthetic sample data only, so identities are simulated where noted. Resource names, IDs, the tenant domain, and the region are replaced with placeholders such as <code>&lt;function-app&gt;</code>. Status reflects my build records as of September 2026, not a live audit.
+    </div>
+    <div class="prose">
+      <h1>Data source onboarding runbook</h1>
+      <p class="lede">The operational path to bring a new data source under governance: the systems a team touches, in order, and the steps at each phase, for a structured feed and an unstructured repository.</p>
+      <div class="callout"><p><strong>How to read this.</strong> Each phase must be complete before the next starts. Cost and audit are checkpoints inside every phase, not a final step. The runbook is written so it can be reused outside the lab; the Business Premium limits are noted where they apply.</p></div>
+    </div>
+    <section class="wide">
+      <div class="table-wrap"><table><caption>Onboarding steps by phase</caption>
+        <thead><tr><th>Phase</th><th>Structured source (API, SQL, data lake)</th><th>Unstructured source (SharePoint, files)</th></tr></thead>
+        <tbody>
+          <tr><td>1. Intake and plan</td><td>Register the source: owner, system, jurisdictions. Set the expected classification (high-water mark). Estimate cost and which meters it uses. Open a work item; pick the target resource group (<code>&lt;data-resource-group&gt;</code>).</td><td>Register the repository: owner, content type, jurisdictions. Confirm the taxonomy fits. Check licensing: manual labels and retention are included in Business Premium; server-side auto-labeling is not. Open a work item.</td></tr>
+          <tr><td>2. Provision and connect</td><td>Stand up the landing target (Azure SQL or the data lake). Build the ingestion pipeline in Azure Data Factory. Keep any source secret in Key Vault.</td><td>Provision the site and library, or connect the file source. Define metadata columns: Classification Tier (required) and Jurisdiction (multi-select).</td></tr>
+          <tr><td>3. Secure at creation</td><td>Apply the required tags. Least-privilege roles. The pipeline authenticates with managed identity. Confirm Conditional Access. Azure Policy blocks untagged deployments.</td><td>Least-privilege site permissions; confirm Conditional Access and MFA. Make classification metadata required so nothing lands untagged.</td></tr>
+          <tr><td>4. Discover and classify</td><td>Register the source in the Purview Data Map and scan it. Review automatic classification; add custom classifiers for gaps (per jurisdiction, threshold-tuned). Record built-in versus custom coverage.</td><td>Apply sensitivity label, tier, and jurisdiction. Manual on Business Premium. Scan in Purview where applicable. Allow for label propagation delay. Record coverage.</td></tr>
+          <tr><td>5. Protect and retain</td><td>Masking on sensitive columns; confirm encryption at rest. DLP where applicable. Map to the retention schedule and plan disposal. Enforce at the consumption (gold) layer, not raw landing. Automated structured disposal is designed, not built.</td><td>Publish sensitivity labels; attach a retention label and policy scoped narrowly; DLP on labeled content. Event-based retention, disposition review, and adaptive scopes are E5.</td></tr>
+          <tr><td>6. Log and audit</td><td>Diagnostic settings to Log Analytics. Confirm access and audit events arrive. Add the source to the tenant audit script’s scope and review the change in results.</td><td>Turn on SharePoint and Purview audit. Confirm access, label, and disposition events are logged. Add the repository to the audit cadence.</td></tr>
+          <tr><td>7. Validate and hand off</td><td>Run the tenant audit script (<code>&lt;tenant-audit-script&gt;</code>): tags, classification, masking, logging, and budget. Update the documentation; sign off.</td><td>Confirm classification, retention, permissions, logging, and cost. Update the documentation; sign off. If AI grounding is in scope on Business Premium, sync the library to the data lake with managed identity and a metadata table, then index that.</td></tr>
+        </tbody>
+      </table></div>
+
+      <div class="table-wrap"><table><caption>Recurring gates</caption>
+        <thead><tr><th>Gate</th><th>Applied at every phase</th></tr></thead>
+        <tbody>
+          <tr><td>Azure Policy</td><td>Required-tag guardrail; remediate first; blocks non-compliant deployments.</td></tr>
+          <tr><td>Cost checkpoint</td><td>Tag-based cost view and the budget guardrail; avoid open-ended meters.</td></tr>
+          <tr><td>Tenant audit script</td><td>A read-only script that grades the tenant across eight categories. It is the onboarding gate and the weekly check.</td></tr>
+          <tr><td>Azure DevOps</td><td>Work items, infrastructure code, and documentation kept as code.</td></tr>
+        </tbody>
+      </table></div>
+
+    </section>
+    <div class="prose">
+      <h2 id="deferred">Enterprise items not deployed in the lab</h2>
+      <ul>
+        <li>A data residency and DR plan, chosen up front by jurisdiction</li>
+        <li>Private endpoints instead of public ones</li>
+        <li>A break-glass admin account and separation of billing from infrastructure roles</li>
+        <li>Server-side auto-labeling</li>
+        <li>DLP policies, event-based retention, disposition review, and adaptive scopes</li>
+        <li>Interaction-layer DLP on agents, and Defender paid plans</li>
+      </ul>
+
+      <p>The governance model is the same at every licensing tier. The gap is licensing, not design.</p>
+      <p><a href="../lab.html">Back to Hands-on lab</a></p>
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="inner">
+      <p>&copy; 2026 John Fletcher, Fletcher Consulting Group.</p>
+      <p>Lab pages describe real work in a single-user lab tenant with synthetic sample data. Resource names, IDs, and the region are replaced with placeholders.</p>
+    </div>
+  </footer>
+</body>
+</html>
