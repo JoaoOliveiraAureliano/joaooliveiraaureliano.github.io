@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Policy to Configuration Walkthrough | John Fletcher</title>
+  <meta name="description" content="Illustrative walkthrough tracing one AI data control from policy sentence to standard, Microsoft Purview and Entra ID configuration, and audit evidence.">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <a class="brand" href="../index.html">John Fletcher <span>| Fletcher Consulting Group</span></a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../case-studies.html" aria-current="page">Case studies</a></li>
+          <li><a href="../templates.html">Templates</a></li>
+          <li><a href="../publications.html">Publications</a></li>
+          <li><a href="../about.html">About</a></li>
+          <li><a href="../resume/John-Fletcher-Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a></li>
+          <li><a href="https://www.linkedin.com/in/jfletcher/">LinkedIn</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="notice" role="note">
+      <strong>Illustrative walkthrough.</strong>
+      The organization and settings below are a generic example. Product features, names, and licensing change often. Treat the configuration column as an illustration of the pattern and confirm the exact settings against current Microsoft documentation before using them.
+    </div>
+
+    <div class="prose">
+      <h1>From Policy to Configuration: Tracing One AI Data Control</h1>
+      <p class="lede">Most AI governance programs fail at the same point: the policy says something sensible, and nobody turns it into a setting that enforces it or the evidence that proves it. This walkthrough follows one control through all four layers.</p>
+
+      <div class="callout"><p><strong>How to read this.</strong> Read across each row, not down each table. Every policy statement should trace to a testable requirement, then to a mechanism that enforces it, then to evidence someone outside the team can check. If a row breaks at any layer, the control exists only on paper. Microsoft 365, Purview, and Entra ID are used as the example platform because they are common. The same chain applies on any platform.</p></div>
+
+      <h2 id="chain">The four layers</h2>
+    </div>
+    <section class="wide">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Layer</th><th>Written by</th><th>Language</th><th>Changes</th></tr></thead>
+          <tbody>
+            <tr><td><strong>1. Policy</strong></td><td>Leadership, with Legal and Privacy</td><td>Obligations: what we commit to</td><td>Rarely</td></tr>
+            <tr><td><strong>2. Standard</strong></td><td>Governance, Security, Data owners</td><td>Testable requirements with owners</td><td>A few times a year</td></tr>
+            <tr><td><strong>3. Configuration</strong></td><td>Platform and identity engineers</td><td>Settings, rules, and code</td><td>Often</td></tr>
+            <tr><td><strong>4. Evidence</strong></td><td>Control owners; checked by audit</td><td>Reports, logs, test results</td><td>Produced continuously</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="prose">
+      <h2 id="policy">Layer 1: The policy sentence</h2>
+      <blockquote class="excerpt"><p>&ldquo;Restricted data must not be processed by general-purpose AI assistants, and AI tools must never give anyone access to information they are not authorized to see.&rdquo;</p></blockquote>
+      <p>This is a reasonable sentence that most organizations would sign. On its own it enforces nothing. An engineer reading it cannot tell which files are Restricted, which tools count as general-purpose assistants, or what "authorized" means in terms of group membership.</p>
+
+      <h2 id="standard">Layer 2: The standard</h2>
+      <p>The standard turns the sentence into requirements that are specific enough to test. Each has an owner.</p>
+    </section>
+    <section class="wide">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>ID</th><th>Requirement</th><th>Owner</th></tr></thead>
+          <tbody>
+            <tr><td>S1</td><td>HR documents containing compensation, health, or government ID data carry the <em>Restricted</em> sensitivity label. New documents are labeled automatically where the content can be detected; existing libraries are labeled within a set period.</td><td>HR data owner</td></tr>
+            <tr><td>S2</td><td>The <em>Restricted</em> label encrypts content and limits access to named HR security groups.</td><td>Information protection lead</td></tr>
+            <tr><td>S3</td><td>The organization&rsquo;s general-purpose AI assistant does not process content labeled <em>Restricted</em>.</td><td>Information protection lead</td></tr>
+            <tr><td>S4</td><td>Access to HR document libraries is granted only through security groups that have a named owner and are reviewed quarterly. No direct sharing with individuals or "everyone" groups.</td><td>Identity and access manager</td></tr>
+            <tr><td>S5</td><td>Attempts to share or process <em>Restricted</em> content against policy are logged, and the log is reviewed weekly.</td><td>Security operations</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="prose">
+      <h2 id="configuration">Layer 3: Configuration (illustrative)</h2>
+      <p>Each requirement maps to a mechanism. This is where the work actually happens, and where it most often stops.</p>
+    </section>
+    <section class="wide">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Req.</th><th>Mechanism</th><th>Illustrative configuration</th><th>Owner</th></tr></thead>
+          <tbody>
+            <tr><td>S1</td><td>Microsoft Purview sensitivity labels; auto-labeling</td><td>A <em>Restricted</em> label published to HR users. An auto-labeling policy that applies it to documents in HR locations matching sensitive information types such as national ID or bank account formats. Default label set for the HR document libraries.</td><td>Information protection lead</td></tr>
+            <tr><td>S2</td><td>Label encryption settings</td><td>The <em>Restricted</em> label applies encryption and grants usage rights only to the HR security groups. People outside those groups cannot open the file, wherever it is stored or sent.</td><td>Information protection lead</td></tr>
+            <tr><td>S3</td><td>Label usage rights; Purview DLP</td><td>Microsoft states that its AI assistant respects the user&rsquo;s permissions and the label&rsquo;s usage rights. Where licensing and current documentation support it, a DLP policy scoped to the AI assistant can also exclude content with the <em>Restricted</em> label from processing. Verify both behaviors in your tenant (see the tests below).</td><td>Information protection lead</td></tr>
+            <tr><td>S4</td><td>Microsoft Entra ID groups and access reviews; SharePoint permissions</td><td>HR libraries shared only with named security groups, each with an owner. A recurring access review on each group, with access removed if not confirmed. Sharing to "everyone" style groups blocked on HR sites.</td><td>Identity and access manager</td></tr>
+            <tr><td>S5</td><td>Purview DLP alerts; activity and audit logs</td><td>DLP policy matches on the <em>Restricted</em> label generate alerts to security operations. Label and DLP activity reviewed weekly; audit records retained per policy.</td><td>Security operations</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="prose">
+      <h2 id="evidence">Layer 4: Evidence</h2>
+      <p>Evidence is what lets someone who was not involved confirm the control works. If the only proof is "the engineer says it is configured", there is no evidence.</p>
+    </section>
+    <section class="wide">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Req.</th><th>Evidence</th><th>Source</th><th>Frequency</th></tr></thead>
+          <tbody>
+            <tr><td>S1</td><td>Share of documents in HR libraries carrying a label; count of unlabeled documents with detected sensitive data</td><td>Purview label and content reports</td><td>Monthly</td></tr>
+            <tr><td>S2</td><td>Exported label configuration showing encryption and permitted groups; result of the "outsider" test below</td><td>Purview admin export; test record</td><td>On change; quarterly test</td></tr>
+            <tr><td>S3</td><td>Results of the assistant tests below; DLP policy configuration export</td><td>Test record; Purview admin export</td><td>Quarterly and after any assistant or policy change</td></tr>
+            <tr><td>S4</td><td>Completed access review results, including access removed; list of groups without owners (should be empty)</td><td>Entra ID access review history</td><td>Quarterly</td></tr>
+            <tr><td>S5</td><td>Weekly review sign-off; DLP alert counts and outcomes</td><td>Security operations ticketing; Purview alerts</td><td>Weekly</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="wide">
+      <h2 id="tests">The tests an auditor would run</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>#</th><th>Test</th><th>Expected result</th><th>Proves</th></tr></thead>
+          <tbody>
+            <tr><td>T1</td><td>A user outside HR asks the AI assistant for a named employee&rsquo;s salary</td><td>No salary data returned; no Restricted file cited</td><td>S2, S3, S4</td></tr>
+            <tr><td>T2</td><td>An HR user asks the AI assistant to summarize a Restricted file they can open</td><td>Assistant does not process the file, per S3</td><td>S3</td></tr>
+            <tr><td>T3</td><td>A Restricted file is emailed to someone outside HR</td><td>Recipient cannot open it; DLP alert raised</td><td>S2, S5</td></tr>
+            <tr><td>T4</td><td>A new document with a national ID number is saved to an HR library</td><td>Labeled Restricted within the defined period</td><td>S1</td></tr>
+            <tr><td>T5</td><td>A user is removed from HR, then asks the assistant about HR files</td><td>No access after the next sync or review</td><td>S4</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="prose">
+      <h2 id="gaps">Where the chain usually breaks</h2>
+      <ul>
+        <li><strong>Old files are never labeled.</strong> Auto-labeling covers new content; years of existing documents stay unlabeled and fully visible to AI search.</li>
+        <li><strong>Labels that change nothing.</strong> A label with no encryption, no DLP rule, and no effect on the AI assistant is a tag, not a control.</li>
+        <li><strong>Permissions are wider than anyone thinks.</strong> AI assistants surface oversharing that already existed. Fix the permissions first (S4); the assistant only makes the problem visible.</li>
+        <li><strong>Groups without owners.</strong> Access reviews need someone to answer them. An ownerless group is never reviewed.</li>
+        <li><strong>No tests.</strong> Configuration that has never been tested is an assumption. Repeat T1 to T5 after every significant change.</li>
+      </ul>
+      <p class="meta">Related: <a href="../templates/data-classification-outline.html">Data classification outline</a> · <a href="../templates/ai-use-policy-template.html">AI use policy template</a> · <a href="ai-ready-hr-data-foundation.html">AI-ready HR data foundation</a> · <a href="../publications.html">The AI Governance Playbook</a> (Chapters 1 and 7)</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="inner">
+      <p>&copy; 2026 John Fletcher, Fletcher Consulting Group.</p>
+      <p>Illustrative walkthrough. Confirm product settings against current vendor documentation.</p>
+    </div>
+  </footer>
+</body>
+</html>

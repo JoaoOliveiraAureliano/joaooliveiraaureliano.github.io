@@ -17,6 +17,7 @@ Every case study is labeled at the top as either **hypothetical** or **anonymize
 | `projects/ai-assistant-governance-review.html` | Hypothetical case study: governance review of a generative AI assistant for a 250-person firm |
 | `projects/vendor-ai-due-diligence.html` | Hypothetical case study: due diligence on AI features in an HR platform before contract renewal |
 | `projects/hr-agent-governance-review.html` | Hypothetical case study: governing an AI agent that reads and writes HR records |
+| `projects/policy-to-configuration.html` | Illustrative walkthrough: one control from policy to Purview/Entra configuration to audit evidence |
 | `projects/enterprise-identity-platform.html` | Anonymized case study: greenfield Microsoft Active Directory build and consolidation of six legacy domains (2012 to 2016) |
 | `projects/ai-ready-hr-data-foundation.html` | Anonymized case study: HR data governance standards, Purview classification, and governed Fabric target state (2023 to 2026) |
 | `projects/non-human-identity-controls.html` | Anonymized case study: Entra ID controls and audit logging for AI agent identities (2023 to 2026) |
