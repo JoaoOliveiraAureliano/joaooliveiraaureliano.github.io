@@ -28,6 +28,11 @@ Every case study is labeled at the top as either **hypothetical** or **anonymize
 | `resume/John-Fletcher-Resume.pdf` | Standard resume (not anonymized; includes employer names) |
 | `templates/ai-incident-response-playbook.html` | Playbook for detecting, containing, and learning from AI incidents |
 | `templates/ai-use-policy-template.html` | Adaptable AI acceptable use policy for staff |
+| `templates/vendor-ai-questionnaire.html` | Scored questionnaire for vendors using AI on your data |
+| `templates/system-card.html` | System card for a deployed AI system |
+| `templates/dpia-outline.html` | Data protection impact assessment outline for AI systems |
+| `templates/maturity-assessment.html` | AI governance maturity scoring sheet |
+| `templates/board-reporting-template.html` | One-page quarterly board and executive report |
 | `css/style.css` | Shared stylesheet for all pages |
 | `.nojekyll` | Tells GitHub Pages to serve files as-is |
 

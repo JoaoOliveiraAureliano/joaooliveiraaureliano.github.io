@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vendor AI Assessment Questionnaire | John Fletcher</title>
+  <meta name="description" content="Questionnaire for assessing vendors whose products use AI on your data: features, models, data use, permissions, security, evaluation, compliance, and exit.">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <a class="brand" href="../index.html">John Fletcher <span>| Fletcher Consulting Group</span></a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../case-studies.html">Case studies</a></li>
+          <li><a href="../templates.html" aria-current="page">Templates</a></li>
+          <li><a href="../publications.html">Publications</a></li>
+          <li><a href="../about.html">About</a></li>
+          <li><a href="../resume/John-Fletcher-Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a></li>
+          <li><a href="https://www.linkedin.com/in/jfletcher/">LinkedIn</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="prose">
+      <h1>Vendor AI Assessment Questionnaire</h1>
+      <p class="lede">Send this to any vendor whose product processes your data with AI features, including AI added to software you already use. Score the answers rather than just filing them.</p>
+      <div class="callout"><p><strong>How to read this.</strong> The questions are grouped by where vendor AI risk usually hides: default settings, data use for training, permission enforcement, and what happens at exit. The starred questions are the ones that should stop a purchase if answered badly. See the <a href="../projects/vendor-ai-due-diligence.html">vendor AI due diligence</a> case study for how the answers feed a decision. Adapted from Appendix F of the <a href="../publications.html">AI Governance Playbook</a>.</p></div>
+    </div>
+    <section class="prose">
+      <div class="table-wrap"><table class="form"><tbody>
+        <tr><th scope="row">Vendor and product</th><td class="blank"></td></tr>
+        <tr><th scope="row">Contracted tier / modules</th><td class="blank"></td></tr>
+        <tr><th scope="row">Sent by / date</th><td class="blank"></td></tr>
+        <tr><th scope="row">Response received / date</th><td class="blank"></td></tr>
+        <tr><th scope="row">Reviewed by</th><td class="blank"></td></tr>
+      </tbody></table></div>
+      <h2>Scoring</h2>
+      <p>Score each answer 0, 1, or 2. Questions marked <strong>★</strong> are critical: a 0 on any of them should block approval or require a contract change, regardless of the total.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Score</th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr><td>2</td><td>Clear, specific answer that meets our requirement, with evidence or a contractual commitment</td></tr>
+          <tr><td>1</td><td>Partial or vague answer, or a commitment without evidence; follow up</td></tr>
+          <tr><td>0</td><td>No answer, refusal, or an answer that does not meet our requirement</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+    <section class="wide">
+      <h2>Product and functionality</h2>
+      <div class="table-wrap"><table>
+        <thead><tr><th>#</th><th>Question</th><th>Vendor answer</th><th>Score</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>List every feature in the product that uses machine learning or generative AI, including features not enabled by default.</td><td class="blank"></td><td class="blank"></td></tr>
+          <tr><td>2 ★</td><td>For each feature, is it on or off by default in our contracted tier?</td><td class="blank"></td><td class="blank"></td></tr>
+          <tr><td>3 ★</td><td>Can each feature be disabled for the whole organization, for groups, and for individual users? When disabled, does all related processing stop?</td><td class="blank"></td><td class="blank"></td></tr>
+          <tr><td>4</td><td>Are any AI features in preview or beta, and on what terms?</td><td class="blank"></td><td class="blank"></td></tr>
+          <tr><td>5 ★</td><td>What notice do we receive before new AI functionality is added or enabled?</td><td class="blank"></td><td class="blank"></td></tr>
+          <tr><td>6 ★</td><td>Can any feature take actions on our behalf (send messages, change records, call other systems)? If so, which actions, and can they be limited or require approval?</td><td class="blank"></td><td class="blank"></td></tr>
+        </tbody>
+      </table></div>
+      <h2>Models and processing</h2>
+      <div class="table-wrap"><table>
+        <thead><tr><th>#</th><th>Question</th><th>Vendor answer</th><th>Score</th></tr></thead>
+        <tbody>
+          <tr><td>7</td><td>Which models are used, from which providers, and at which versions?</td><td class="blank"></td><td class="blank"></td></tr>
+          <tr><td>8</td><td>Are the models hosted by you or by a third-party provider?</td><td class="blank"></td><td class="blank"></td></tr>
+          <tr><td>9</td><td>In which geographic regions does processing take place? Can this be restricted contractually?</td><td class="blank"></td><td class="blank"></td></tr>
+          <tr><td>10</td><td>What notice do we receive before a model is changed or updated?</td><td class="blank"></td><td class="blank"></td></tr>
+          <tr><td>11</td><td>Do you fine-tune models, and if so, on what data?</td><td class="blank"></td><td class="blank"></td></tr>
+        </tbody>
+      </table></div>
+      <h2>Our data</h2>
+      <div class="table-wrap"><table>
+        <thead><tr><th>#</th><th>Question</th><th>Vendor answer</th><th>Score</th></tr></thead>
+        <tbody>
+          <tr><td>12 ★</td><td>Is our data used to train, fine-tune, or improve your models or any third party&rsquo;s models? Answer separately for identifiable, aggregated, and de-identified data.</td><td class="blank"></td><td class="blank"></td></tr>
+          <tr><td>13</td><td>Is our data reviewed by people to improve service quality?</td><td class="blank"></td><td class="blank"></td></tr>
+          <tr><td>14 ★</td><td>What data is sent to third-party model providers, and under what terms?</td><td class="blank"></td><td class="blank"></td></tr>
+          <tr><td>15 ★</td><td>What is retained, where, and for how long? Cover prompts, outputs, embeddings, logs, and caches.</td><td class="blank"></td><td class="blank"></td></tr>
+          <tr><td>16</td><td>Can we configure or reduce retention?</td><td class="blank"></td><td class="blank"></td></tr>
+          <tr><td>17</td><td>How is our data separated from other customers&rsquo; data?</td><td class="blank"></td><td class="blank"></td></tr>
+        </tbody>
+      </table></div>
+      <h2>Access and permissions</h2>
+      <div class="table-wrap"><table>
+        <thead><tr><th>#</th><th>Question</th><th>Vendor answer</th><th>Score</th></tr></thead>
+        <tbody>
+          <tr><td>18 ★</td><td>If a feature retrieves our content, how are our permissions enforced at the time of each query?</td><td class="blank"></td><td class="blank"></td></tr>
+          <tr><td>19</td><td>How quickly do permission changes in our systems reach your index?</td><td class="blank"></td><td class="blank"></td></tr>
+          <tr><td>20 ★</td><td>Can a user receive content through an AI feature that they could not open through the standard interface? Describe how you test for this.</td><td class="blank"></td><td class="blank"></td></tr>
+          <tr><td>21</td><td>What identity does each feature use to access our data, and with what permissions?</td><td class="blank"></td><td class="blank"></td></tr>
+        </tbody>
+      </table></div>
+      <h2>Security</h2>
+      <div class="table-wrap"><table>
+        <thead><tr><th>#</th><th>Question</th><th>Vendor answer</th><th>Score</th></tr></thead>
+        <tbody>
+          <tr><td>22</td><td>Which security certifications do you hold, and what is the scope of each?</td><td class="blank"></td><td class="blank"></td></tr>
+          <tr><td>23</td><td>How do you test for prompt injection and for data leakage through AI features?</td><td class="blank"></td><td class="blank"></td></tr>
+          <tr><td>24</td><td>Have you had any security incident involving AI functionality? Describe it.</td><td class="blank"></td><td class="blank"></td></tr>
+          <tr><td>25</td><td>What is your vulnerability disclosure and patching process for AI components?</td><td class="blank"></td><td class="blank"></td></tr>
+        </tbody>
+      </table></div>
+      <h2>Transparency and evaluation</h2>
+      <div class="table-wrap"><table>
+        <thead><tr><th>#</th><th>Question</th><th>Vendor answer</th><th>Score</th></tr></thead>
+        <tbody>
+          <tr><td>26</td><td>What testing have you done on accuracy and reliability? Will you share the results?</td><td class="blank"></td><td class="blank"></td></tr>
+          <tr><td>27 ★</td><td>Have you tested for bias or fairness? On which populations, using what method, with what results?</td><td class="blank"></td><td class="blank"></td></tr>
+          <tr><td>28</td><td>For features used in employment decisions, can you provide documentation sufficient for us to meet bias audit or similar requirements?</td><td class="blank"></td><td class="blank"></td></tr>
+          <tr><td>29</td><td>What are the documented limitations of each feature?</td><td class="blank"></td><td class="blank"></td></tr>
+          <tr><td>30</td><td>Is AI involvement disclosed to end users in the interface?</td><td class="blank"></td><td class="blank"></td></tr>
+        </tbody>
+      </table></div>
+      <h2>Compliance</h2>
+      <div class="table-wrap"><table>
+        <thead><tr><th>#</th><th>Question</th><th>Vendor answer</th><th>Score</th></tr></thead>
+        <tbody>
+          <tr><td>31</td><td>Where AI-specific regulation applies to us (for example, the EU AI Act), how do you classify your role, and what documentation do you provide to customers?</td><td class="blank"></td><td class="blank"></td></tr>
+          <tr><td>32 ★</td><td>What is your subprocessor list, including AI model providers, and how are we notified of changes?</td><td class="blank"></td><td class="blank"></td></tr>
+          <tr><td>33</td><td>How does your data processing agreement address AI processing?</td><td class="blank"></td><td class="blank"></td></tr>
+          <tr><td>34</td><td>How do you support access, correction, and deletion requests for data used in or produced by AI features?</td><td class="blank"></td><td class="blank"></td></tr>
+          <tr><td>35</td><td>Can AI-generated content and logs be placed on legal hold?</td><td class="blank"></td><td class="blank"></td></tr>
+        </tbody>
+      </table></div>
+      <h2>Operations and exit</h2>
+      <div class="table-wrap"><table>
+        <thead><tr><th>#</th><th>Question</th><th>Vendor answer</th><th>Score</th></tr></thead>
+        <tbody>
+          <tr><td>36</td><td>What logs are available to us, in what format, for how long, and how are they exported?</td><td class="blank"></td><td class="blank"></td></tr>
+          <tr><td>37</td><td>What are your availability commitments for AI features?</td><td class="blank"></td><td class="blank"></td></tr>
+          <tr><td>38 ★</td><td>What happens to our data, including embeddings and other derived data, when the contract ends?</td><td class="blank"></td><td class="blank"></td></tr>
+          <tr><td>39 ★</td><td>What is your commitment and timeline for notifying us of incidents?</td><td class="blank"></td><td class="blank"></td></tr>
+          <tr><td>40</td><td>Do you offer indemnification for intellectual property claims arising from generated output?</td><td class="blank"></td><td class="blank"></td></tr>
+          <tr><td>41</td><td>Who is our named contact for AI-related questions?</td><td class="blank"></td><td class="blank"></td></tr>
+        </tbody>
+      </table></div>
+    </section>
+    <section class="prose">
+      <h2>Result</h2>
+      <div class="table-wrap"><table class="form"><tbody>
+        <tr><th scope="row">Total score</th><td class="blank"></td></tr>
+        <tr><th scope="row">Critical questions scored 0</th><td class="blank"></td></tr>
+        <tr><th scope="row">Decision</th><td>☐ Acceptable &nbsp; ☐ Acceptable with contract changes &nbsp; ☐ Not acceptable</td></tr>
+        <tr><th scope="row">Contract changes required</th><td class="blank"></td></tr>
+        <tr><th scope="row">Follow-up owner and date</th><td class="blank"></td></tr>
+      </tbody></table></div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="inner">
+      <p>&copy; 2026 John Fletcher, Fletcher Consulting Group.</p>
+
+    </div>
+  </footer>
+</body>
+</html>
