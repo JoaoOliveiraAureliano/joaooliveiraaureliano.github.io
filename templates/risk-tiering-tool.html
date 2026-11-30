@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Risk Tiering Tool | John Fletcher</title>
+  <meta name="description" content="Interactive tool: answer six questions about an AI use case to get a suggested Low, Medium, or High risk tier with reasons and next steps.">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <a class="brand" href="../index.html">John Fletcher <span>| Fletcher Consulting Group</span></a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../case-studies.html">Case studies</a></li>
+          <li><a href="../templates.html" aria-current="page">Templates</a></li>
+          <li><a href="../publications.html">Publications</a></li>
+          <li><a href="../about.html">About</a></li>
+          <li><a href="../resume/John-Fletcher-Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a></li>
+          <li><a href="https://www.linkedin.com/in/jfletcher/">LinkedIn</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="prose tool">
+      <h1>AI Risk Tiering Tool</h1>
+      <p class="lede">Answer six questions about an AI use case to get a suggested risk tier (Low, Medium, or High), the reasons for it, and the review it calls for.</p>
+      <div class="callout"><p><strong>How to read this.</strong> The tier is set by the single highest-risk answer, not by adding up points, because one serious factor is enough to need serious review. Use the result as a starting point for an intake conversation, not as a final decision. It is not a legal classification: laws such as the EU AI Act define their own categories, which your legal team should assess separately. Everything runs in your browser; nothing you select is sent or stored.</p></div>
+      <form id="tier-form" novalidate>
+      <fieldset>
+        <legend>Who sees or is affected by the output?</legend>
+        <label><input type="radio" name="who" value="internal"> <span><strong>Internal staff only</strong><br><span class="meta">Output stays inside the organization</span></span></label>
+        <label><input type="radio" name="who" value="external"> <span><strong>Customers, partners, or the public</strong><br><span class="meta">Output reaches people outside the organization</span></span></label>
+        <label><input type="radio" name="who" value="individuals"> <span><strong>Specific individuals, in decisions about them</strong><br><span class="meta">For example: hiring, performance, pay, credit, eligibility, access to a service</span></span></label>
+      </fieldset>
+      <fieldset>
+        <legend>What role does the AI play?</legend>
+        <label><input type="radio" name="role" value="info"> <span><strong>Informs work</strong><br><span class="meta">A person reviews the output before it is used</span></span></label>
+        <label><input type="radio" name="role" value="support"> <span><strong>Supports a decision</strong><br><span class="meta">The output feeds a decision that a person makes</span></span></label>
+        <label><input type="radio" name="role" value="auto"> <span><strong>Acts or decides on its own</strong><br><span class="meta">The output is used or acted on without a person reviewing it</span></span></label>
+      </fieldset>
+      <fieldset>
+        <legend>What is the highest classification of data the system can reach?</legend>
+        <p class="hint">Include everything it can retrieve or is given, not only what it is meant to use.</p>
+        <label><input type="radio" name="data" value="public"> <span><strong>Public</strong></span></label>
+        <label><input type="radio" name="data" value="internal"> <span><strong>Internal</strong></span></label>
+        <label><input type="radio" name="data" value="confidential"> <span><strong>Confidential</strong><br><span class="meta">For example: customer data, contracts, most personal data</span></span></label>
+        <label><input type="radio" name="data" value="restricted"> <span><strong>Restricted</strong><br><span class="meta">For example: compensation, health data, government IDs, credentials</span></span></label>
+      </fieldset>
+      <fieldset>
+        <legend>Does it process personal data?</legend>
+        <label><input type="radio" name="personal" value="no"> <span><strong>No</strong></span></label>
+        <label><input type="radio" name="personal" value="yes"> <span><strong>Yes, ordinary personal data</strong><br><span class="meta">For example: names, contact details, job information</span></span></label>
+        <label><input type="radio" name="personal" value="special"> <span><strong>Yes, including sensitive categories</strong><br><span class="meta">For example: health, biometric, financial account, government ID, or data about children</span></span></label>
+      </fieldset>
+      <fieldset>
+        <legend>Can it take actions in other systems?</legend>
+        <p class="hint">For example: send messages, create or change records, call other tools or APIs.</p>
+        <label><input type="radio" name="actions" value="no"> <span><strong>No, it only produces text or answers</strong></span></label>
+        <label><input type="radio" name="actions" value="approval"> <span><strong>Yes, but a person approves each action</strong></span></label>
+        <label><input type="radio" name="actions" value="yes"> <span><strong>Yes, on its own</strong></span></label>
+      </fieldset>
+      <fieldset>
+        <legend>Is it used in a sensitive domain?</legend>
+        <p class="hint">Employment, credit or lending, insurance, housing, education, healthcare, access to essential services, law enforcement, or legal matters.</p>
+        <label><input type="radio" name="domain" value="no"> <span><strong>No</strong></span></label>
+        <label><input type="radio" name="domain" value="yes"> <span><strong>Yes</strong></span></label>
+      </fieldset>
+        <p><button type="submit" class="primary">Suggest a tier</button><button type="reset" class="secondary">Start over</button></p>
+      </form>
+      <div id="result" class="result" tabindex="-1" aria-live="polite" hidden></div>
+      <p class="meta">Tiers match the risk tier guide in the <a href="ai-system-inventory.html">AI system inventory</a> template.</p>
+    </div>
+
+<script>
+(function () {
+  var form = document.getElementById('tier-form');
+  var out = document.getElementById('result');
+  var names = ['who','role','data','personal','actions','domain'];
+  var REVIEW = {
+    Low: 'Inventory entry and business owner sign-off. Review annually.',
+    Medium: 'Lightweight governance review, risk register entries, and a monitoring plan. Review at least annually and after significant changes.',
+    High: 'Full review including testing for accuracy and fairness, senior approval, a named owner for each risk, and ongoing monitoring. Confirm legal obligations with counsel.'
+  };
+  function val(n) { var c = form.querySelector('input[name="' + n + '"]:checked'); return c ? c.value : null; }
+  function li(t) { var e = document.createElement('li'); e.innerHTML = t; return e; }
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var a = {}, missing = [];
+    names.forEach(function (n) { a[n] = val(n); if (!a[n]) missing.push(n); });
+    out.hidden = false;
+    if (missing.length) {
+      out.className = 'result';
+      out.innerHTML = '<p><strong>Please answer all six questions.</strong> ' + missing.length + ' still unanswered.</p>';
+      out.focus(); return;
+    }
+    var high = [], med = [], lower = [];
+    if (a.who === 'individuals' && a.role === 'auto') { high.push('Decisions about individuals are made or acted on without a person reviewing them.'); lower.push('Add a meaningful human review before any decision about a person.'); }
+    if (a.domain === 'yes' && a.who === 'individuals') high.push('It affects individuals in a sensitive domain, where many laws and regulations apply specific requirements.');
+    if (a.data === 'restricted') { high.push('It can reach Restricted data.'); lower.push('Remove Restricted data from what the system can reach, if the use case allows.'); }
+    if (a.personal === 'special') { high.push('It processes sensitive categories of personal data.'); lower.push('Exclude sensitive personal data unless it is essential.'); }
+    if (a.actions === 'yes') { high.push('It can take actions in other systems without approval.'); lower.push('Require a person to approve each action, or limit tools to read-only.'); }
+    if (a.who === 'external') med.push('Output reaches people outside the organization.');
+    if (a.who === 'individuals' && a.role !== 'auto' && a.domain !== 'yes') med.push('Output is used in decisions about individuals.');
+    if (a.role === 'support') med.push('Output feeds a decision a person makes.');
+    if (a.role === 'auto' && a.who !== 'individuals') med.push('Output is used without a person reviewing it.');
+    if (a.data === 'confidential') med.push('It can reach Confidential data.');
+    if (a.personal === 'yes') med.push('It processes personal data.');
+    if (a.actions === 'approval') med.push('It can take actions in other systems, with approval.');
+    if (a.domain === 'yes' && a.who !== 'individuals') med.push('It is used in a sensitive domain.');
+    var tier = high.length ? 'High' : (med.length ? 'Medium' : 'Low');
+    var cls = { High: 'sev-high', Medium: 'sev-med', Low: 'sev-low' }[tier];
+    out.className = 'result tier-' + tier;
+    out.innerHTML = '';
+    var h = document.createElement('h2'); h.innerHTML = 'Suggested tier: <span class="sev ' + cls + '">' + tier + '</span>'; out.appendChild(h);
+    var p = document.createElement('p');
+    if (tier === 'Low') p.textContent = 'None of the answers raised the tier. This assumes the answers stay true; re-tier if the data, users, or capabilities change.';
+    else p.textContent = 'The tier is set by the highest-risk answer, not an average. These answers drove it:';
+    out.appendChild(p);
+    var reasons = tier === 'High' ? high : med;
+    if (reasons.length) { var ul = document.createElement('ul'); reasons.forEach(function (r) { ul.appendChild(li(r)); }); out.appendChild(ul); }
+    if (tier === 'High' && med.length) { var p2 = document.createElement('p'); p2.className = 'meta'; p2.textContent = 'Other answers that would on their own make it Medium: ' + med.join(' '); out.appendChild(p2); }
+    var h3 = document.createElement('h3'); h3.textContent = 'Suggested review'; out.appendChild(h3);
+    var p3 = document.createElement('p'); p3.textContent = REVIEW[tier]; out.appendChild(p3);
+    if (lower.length) {
+      var h4 = document.createElement('h3'); h4.textContent = 'What could lower the tier'; out.appendChild(h4);
+      var ul2 = document.createElement('ul'); lower.forEach(function (r) { ul2.appendChild(li(r)); }); out.appendChild(ul2);
+    }
+    var h5 = document.createElement('h3'); h5.textContent = 'Next steps'; out.appendChild(h5);
+    var ul3 = document.createElement('ul');
+    ul3.appendChild(li('Record the system in the <a href="ai-system-inventory.html">AI system inventory</a> with this tier.'));
+    if (tier !== 'Low') ul3.appendChild(li('Start a <a href="risk-register.html">risk register</a> for the reasons listed above.'));
+    if (a.actions !== 'no') ul3.appendChild(li('Apply the <a href="non-human-identity-checklist.html">non-human identity control checklist</a> to the identity the system uses.'));
+    if (a.data === 'confidential' || a.data === 'restricted' || a.personal !== 'no') ul3.appendChild(li('Complete the <a href="ai-ready-data-checklist.html">AI-ready data checklist</a>, and a <a href="dpia-outline.html">DPIA</a> if your privacy team requires one.'));
+    if (tier === 'High') ul3.appendChild(li('Prepare a <a href="system-card.html">system card</a> before go-live.'));
+    out.appendChild(ul3);
+    out.focus();
+  });
+  form.addEventListener('reset', function () { out.hidden = true; out.innerHTML = ''; });
+})();
+</script>
+  </main>
+
+  <footer class="site-footer">
+    <div class="inner">
+      <p>&copy; 2026 John Fletcher, Fletcher Consulting Group.</p>
+
+    </div>
+  </footer>
+</body>
+</html>

@@ -22,6 +22,7 @@ Every case study is labeled at the top as either **hypothetical** or **anonymize
 | `projects/ai-ready-hr-data-foundation.html` | Anonymized case study: HR data governance standards, Purview classification, and governed Fabric target state (2023 to 2026) |
 | `projects/non-human-identity-controls.html` | Anonymized case study: Entra ID controls and audit logging for AI agent identities (2023 to 2026) |
 | `projects/privacy-by-design-integration.html` | Anonymized case study: privacy-by-design HR integration architecture and centralized HR data store (2016 to 2026) |
+| `templates/risk-tiering-tool.html` | Interactive AI risk tiering tool (plain JavaScript, runs in the browser) |
 | `templates/ai-system-inventory.html` | Blank AI system inventory and intake template |
 | `templates/risk-register.html` | Blank AI risk register with scoring guide |
 | `templates/ai-ready-data-checklist.html` | Checklist for deciding whether data is ready for AI use |
