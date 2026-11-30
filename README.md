@@ -8,7 +8,7 @@ Every case study is labeled at the top as either **hypothetical** or **anonymize
 
 | Path | Description |
 |---|---|
-| `index.html` | Home page: short bio, links to case studies, templates, LinkedIn, and guidance for reviewers |
+| `index.html` | Home page: short bio and links to case studies, templates, resume, and LinkedIn |
 | `case-studies.html` | Index of all case studies, with a note on how to read them |
 | `templates.html` | Index of all templates and checklists |
 | `about.html` | Professional bio, selected experience (employer names omitted), and contact details |
