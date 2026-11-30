@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Non-Human Identity Control Checklist | John Fletcher</title>
+  <meta name="description" content="Checklist of controls for service principals, managed identities, and the identities used by AI agents and tool calling.">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <a class="brand" href="../index.html">John Fletcher <span>| Fletcher Consulting Group</span></a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../case-studies.html">Case studies</a></li>
+          <li><a href="../templates.html" aria-current="page">Templates</a></li>
+          <li><a href="../about.html">About</a></li>
+          <li><a href="../resume/John-Fletcher-Resume.pdf">Resume (PDF)</a></li>
+          <li><a href="https://www.linkedin.com/in/jfletcher/">LinkedIn</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="prose">
+      <h1>Non-Human Identity Control Checklist</h1>
+      <p class="lede">Controls for the identities that software uses: service accounts, service principals, managed identities, and the identities behind AI agents and tool calling. Complete one per identity.</p>
+      <div class="callout"><p><strong>How to read this.</strong> Each item is a control someone can check and evidence, not an aspiration. Sections 1 to 4 and 6 to 7 apply to any non-human identity. Section 5 adds the controls that matter once an identity is used by an AI agent. Microsoft Entra ID terms are used as examples, but the controls apply on any identity platform. Related case study: <a href="../projects/non-human-identity-controls.html">non-human identity controls for AI agents</a>.</p></div>
+    </div>
+    <section class="prose">
+      <div class="table-wrap"><table class="form"><tbody>
+        <tr><th scope="row">Identity name</th><td class="blank"></td></tr>
+        <tr><th scope="row">Type</th><td>☐ Managed identity &nbsp; ☐ Service principal / app registration &nbsp; ☐ Service account &nbsp; ☐ Other</td></tr>
+        <tr><th scope="row">System or agent it serves</th><td class="blank"></td></tr>
+        <tr><th scope="row">Accountable owner (and backup)</th><td class="blank"></td></tr>
+        <tr><th scope="row">Used by an AI agent or tool-calling service?</th><td>☐ Yes &nbsp; ☐ No</td></tr>
+        <tr><th scope="row">Completed by / date</th><td class="blank"></td></tr>
+      </tbody></table></div>
+      <h2>1. Inventory and ownership</h2>
+      <ul class="checklist">
+        <li>The identity is recorded in the identity inventory, and in the AI system inventory if it serves an AI system.</li>
+        <li>A named person owns it, with a named backup.</li>
+        <li>Its purpose and the systems it accesses are documented.</li>
+        <li>It is used by one application or agent only, not shared.</li>
+      </ul>
+      <h2>2. Credentials</h2>
+      <ul class="checklist">
+        <li>A managed identity is used where the platform supports it.</li>
+        <li>Otherwise, certificates or federated credentials are used in preference to client secrets.</li>
+        <li>No credentials are stored in code, scripts, or configuration files.</li>
+        <li>Any secrets are held in a managed vault (for example, Azure Key Vault).</li>
+        <li>Credentials have an expiry date, and rotation is scheduled.</li>
+      </ul>
+      <h2>3. Permissions</h2>
+      <ul class="checklist">
+        <li>Permissions are the minimum needed for the documented purpose.</li>
+        <li>Access is scoped to specific resources rather than tenant-wide where the platform allows it.</li>
+        <li>Application (app-only) permissions are justified; delegated permissions are used where the action is on behalf of a user.</li>
+        <li>The identity holds no standing administrative roles.</li>
+        <li>High-privilege permissions were approved by Security.</li>
+        <li>Access is consistent with the classification of the data it can reach.</li>
+      </ul>
+      <h2>4. Access conditions</h2>
+      <ul class="checklist">
+        <li>Conditional access or equivalent policies restrict where and how the identity can sign in, where available.</li>
+        <li>Sign-ins from unexpected locations or networks are blocked or alerted.</li>
+      </ul>
+      <h2>5. AI agents and tool calling <span class="meta">(complete if the identity serves an agent)</span></h2>
+      <ul class="checklist">
+        <li>When acting for a user, the agent works within that user&rsquo;s permissions and cannot exceed them.</li>
+        <li>The tools and MCP servers the agent may call are listed and approved; no others are reachable.</li>
+        <li>Each tool is limited to the actions needed (for example, read-only where possible).</li>
+        <li>High-impact actions (sending externally, deleting, changing permissions, financial transactions) require human approval.</li>
+        <li>Content from untrusted sources (documents, email, web pages) cannot by itself trigger a high-impact action.</li>
+        <li>Rate or volume limits are set to contain a runaway or misused agent.</li>
+      </ul>
+      <h2>6. Logging and monitoring</h2>
+      <ul class="checklist">
+        <li>Sign-in activity for the identity is logged and retained.</li>
+        <li>Agent tool calls are logged with: agent identity, the user acted for, tool, target resource, time, and result.</li>
+        <li>Alerts exist for unusual activity, such as new permissions, access to new resources, or volume spikes.</li>
+        <li>Log retention meets the records policy and can support an investigation.</li>
+      </ul>
+      <h2>7. Lifecycle</h2>
+      <ul class="checklist">
+        <li>The owner reviews access and permissions on a set schedule (for example, quarterly).</li>
+        <li>If the owner leaves, the identity is reassigned or disabled.</li>
+        <li>When the system or agent is retired, credentials are revoked, permissions removed, and the identity deleted.</li>
+      </ul>
+      <h2>Result</h2>
+      <div class="table-wrap"><table class="form"><tbody>
+        <tr><th scope="row">Decision</th><td>☐ Meets requirements &nbsp; ☐ Meets with conditions &nbsp; ☐ Does not meet</td></tr>
+        <tr><th scope="row">Gaps and actions (owner, due date)</th><td class="blank"></td></tr>
+        <tr><th scope="row">Risks accepted (link to risk register)</th><td class="blank"></td></tr>
+        <tr><th scope="row">Reviewed by / date</th><td class="blank"></td></tr>
+      </tbody></table></div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="inner">
+      <p>&copy; 2026 John Fletcher, Fletcher Consulting Group.</p>
+
+    </div>
+  </footer>
+</body>
+</html>

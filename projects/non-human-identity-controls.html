@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Non-Human Identity Controls for AI Agents (Anonymized) | John Fletcher</title>
+  <meta name="description" content="Anonymized case study: specifying Microsoft Entra ID controls and audit logging for the non-human identities used by AI agents and tool calling.">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <a class="brand" href="../index.html">John Fletcher <span>| Fletcher Consulting Group</span></a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../case-studies.html" aria-current="page">Case studies</a></li>
+          <li><a href="../templates.html">Templates</a></li>
+          <li><a href="../about.html">About</a></li>
+          <li><a href="../resume/John-Fletcher-Resume.pdf">Resume (PDF)</a></li>
+          <li><a href="https://www.linkedin.com/in/jfletcher/">LinkedIn</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="notice" role="note">
+      <strong>Anonymized Example</strong>
+      Based on real work. Employer names, organization-specific details, and company figures have been removed.
+    </div>
+
+    <div class="prose">
+      <h1>Non-Human Identity Controls for AI Agents</h1>
+      <p class="meta">Timeframe: 2023 to 2026 · Platforms: Microsoft Entra ID (service principals, managed identities, conditional access), Model Context Protocol (MCP)</p>
+
+      <div class="callout"><p><strong>How to read this.</strong> Read this for how established identity governance practice was extended to AI agents. The outcomes are a strategy, control specifications, and logging requirements. The <a href="../templates/non-human-identity-checklist.html">non-human identity control checklist</a> is the reusable version.</p></div>
+
+      <nav class="toc" aria-label="Contents">
+        <strong>Contents</strong>
+        <ol>
+          <li><a href="#situation">Situation</a></li>
+          <li><a href="#scope">Scope</a></li>
+          <li><a href="#approach">Approach</a></li>
+          <li><a href="#outcomes">Outcomes</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="situation">Situation</h2>
+      <p>A large global organization was preparing to adopt AI agents: software that acts on a user&rsquo;s or the organization&rsquo;s behalf and calls other systems through tool-calling protocols such as MCP. Each agent needs an identity to authenticate and access data. These are non-human identities, such as service principals and managed identities.</p>
+      <p>Identity governance in most organizations is built around people, with joiner and leaver processes and periodic access certification. Non-human identities often fall outside those processes. Without specific controls, an agent can end up with broader access than its task needs, no clear owner, and too little logging to reconstruct what it did.</p>
+
+      <h2 id="scope">Scope</h2>
+      <ul>
+        <li>Specified the enterprise secure AI adoption strategy, addressing identity management for autonomous agents, tool-calling protocols, and non-human identity risk.</li>
+        <li>Specified Microsoft Entra ID non-human identity controls for AI agents.</li>
+        <li>Defined audit logging requirements for AI agents and tool calling.</li>
+        <li>Scoped AI permission models with HR and engineering teams.</li>
+      </ul>
+
+      <h2 id="approach">Approach</h2>
+      <p>The core principle was to bring agents under the same identity governance disciplines already applied to people: a named owner, least-privilege access, a defined lifecycle, and periodic review. The controls were specified in Microsoft Entra ID, using service principals, managed identities, and conditional access.</p>
+      <p>Logging was specified as a requirement from the start rather than an afterthought. The aim was that, for any agent action or tool call, the organization could determine which agent acted, what it accessed, and on whose behalf.</p>
+      <p>Permission models were scoped with the data owners, starting with HR, so that what an agent could reach was consistent with how the underlying data was classified.</p>
+
+      <h2 id="outcomes">Outcomes</h2>
+      <ul>
+        <li>An enterprise secure AI adoption strategy that treats agent identity as a distinct risk area.</li>
+        <li>Specifications for Microsoft Entra ID controls covering the non-human identities used by AI agents.</li>
+        <li>Audit logging requirements for AI agents and tool calling.</li>
+        <li>AI permission models scoped with HR and engineering, aligned with the HR data classification work in the <a href="ai-ready-hr-data-foundation.html">AI-ready HR data foundation</a> case study.</li>
+      </ul>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="inner">
+      <p>&copy; 2026 John Fletcher, Fletcher Consulting Group.</p>
+      <p>Anonymized example. Organization-specific details have been removed.</p>
+    </div>
+  </footer>
+</body>
+</html>

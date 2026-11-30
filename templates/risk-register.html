@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Risk Register Template | John Fletcher</title>
+  <meta name="description" content="Blank AI risk register template with scoring guide, named owners, controls, and review dates.">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <a class="brand" href="../index.html">John Fletcher <span>| Fletcher Consulting Group</span></a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../case-studies.html">Case studies</a></li>
+          <li><a href="../templates.html" aria-current="page">Templates</a></li>
+          <li><a href="../about.html">About</a></li>
+          <li><a href="../resume/John-Fletcher-Resume.pdf">Resume (PDF)</a></li>
+          <li><a href="https://www.linkedin.com/in/jfletcher/">LinkedIn</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h1>AI Risk Register</h1>
+    <p class="lede">A working register for risks related to one AI system or a group of related systems. Each risk needs a named owner, a treatment decision, and a review date.</p>
+      <div class="callout"><p><strong>How to read this.</strong> The field definitions matter more than the grid. Check whether the guidance would stop vague entries such as "data privacy", force a named owner, and make the drop from inherent to residual risk explainable.</p></div>
+
+    <div class="table-wrap prose">
+      <table class="form"><tbody>
+        <tr><th scope="row">System(s) covered</th><td class="blank"></td></tr>
+        <tr><th scope="row">Inventory ID(s)</th><td class="blank"></td></tr>
+        <tr><th scope="row">Register owner</th><td class="blank"></td></tr>
+        <tr><th scope="row">Last reviewed</th><td class="blank"></td></tr>
+      </tbody></table>
+    </div>
+
+    <section class="wide">
+      <h2>Register</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Risk description<br><span class="meta">Cause → event → consequence</span></th>
+              <th>Category</th>
+              <th>L (1–3)</th>
+              <th>I (1–3)</th>
+              <th>Inherent score</th>
+              <th>Owner</th>
+              <th>Treatment</th>
+              <th>Controls</th>
+              <th>Residual score</th>
+              <th>Status</th>
+              <th>Review date</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>R1</td><td class="blank"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td>R2</td><td class="blank"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td>R3</td><td class="blank"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td>R4</td><td class="blank"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td>R5</td><td class="blank"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td>R6</td><td class="blank"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td>R7</td><td class="blank"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td>R8</td><td class="blank"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="prose">
+      <h2>Scoring guide</h2>
+      <p>Score = Likelihood × Impact. Keep the scale simple; a three-point scale is usually enough and is easier to apply consistently than five.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Score</th><th>Likelihood</th><th>Impact</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Unlikely during the review period</td><td>Minor: internal inconvenience, easily corrected</td></tr>
+          <tr><td>2</td><td>Possible; has happened elsewhere or could plausibly happen here</td><td>Moderate: customer or employee affected, contractual or reputational exposure</td></tr>
+          <tr><td>3</td><td>Likely, or already occurring</td><td>Severe: legal or regulatory breach, significant harm to individuals, material financial loss</td></tr>
+        </tbody>
+      </table></div>
+
+      <div class="table-wrap"><table>
+        <thead><tr><th>Combined score</th><th>Rating</th><th>Expected response</th></tr></thead>
+        <tbody>
+          <tr><td>6–9</td><td><span class="sev sev-high">High</span></td><td>Treat before go-live, or obtain explicit senior acceptance in writing</td></tr>
+          <tr><td>3–4</td><td><span class="sev sev-med">Medium</span></td><td>Treat with proportionate controls; monitor</td></tr>
+          <tr><td>1–2</td><td><span class="sev sev-low">Low</span></td><td>Accept and record; review periodically</td></tr>
+        </tbody>
+      </table></div>
+
+      <h2>Field definitions</h2>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Field</th><th>Guidance</th></tr></thead>
+        <tbody>
+          <tr><td>Risk description</td><td>Write it as cause, event, and consequence. "Staff paste client data into a consumer tool, which retains it, breaching client confidentiality" is usable. "Data privacy" is not.</td></tr>
+          <tr><td>Category</td><td>Suggested: Accuracy · Privacy · Security · Fairness / bias · Legal / contractual · Vendor · Operational · Reputational</td></tr>
+          <tr><td>Owner</td><td>A named role with authority to fund and enforce the controls. Not a committee.</td></tr>
+          <tr><td>Treatment</td><td>Mitigate · Avoid (do not do the activity) · Transfer (for example, contract or insurance) · Accept</td></tr>
+          <tr><td>Controls</td><td>Specific, checkable actions. Reference control IDs if you keep a separate control list.</td></tr>
+          <tr><td>Residual score</td><td>Score after controls, assuming they operate as designed. If you cannot explain why it dropped, it did not.</td></tr>
+          <tr><td>Status</td><td>Open · Controls in progress · Controlled · Accepted · Closed</td></tr>
+          <tr><td>Review date</td><td>When the risk will next be reassessed. Also reassess after any incident or significant change to the system.</td></tr>
+        </tbody>
+      </table></div>
+
+      <p class="meta">A completed example appears in the <a href="../projects/ai-assistant-governance-review.html#risks">AI assistant governance review</a> (hypothetical).</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="inner">
+      <p>&copy; 2026 John Fletcher, Fletcher Consulting Group.</p>
+    </div>
+  </footer>
+</body>
+</html>

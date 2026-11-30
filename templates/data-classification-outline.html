@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Data Classification and Sensitivity Label Outline | John Fletcher</title>
+  <meta name="description" content="Outline for a data classification scheme and sensitivity labels, with handling, DLP, and AI-use rules per level.">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <a class="brand" href="../index.html">John Fletcher <span>| Fletcher Consulting Group</span></a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../case-studies.html">Case studies</a></li>
+          <li><a href="../templates.html" aria-current="page">Templates</a></li>
+          <li><a href="../about.html">About</a></li>
+          <li><a href="../resume/John-Fletcher-Resume.pdf">Resume (PDF)</a></li>
+          <li><a href="https://www.linkedin.com/in/jfletcher/">LinkedIn</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="prose">
+      <h1>Data Classification and Sensitivity Label Outline</h1>
+      <p class="lede">A starting structure for a classification scheme that people can apply consistently and that tools such as Microsoft Purview can enforce through sensitivity labels and DLP.</p>
+      <div class="callout"><p><strong>How to read this.</strong> This is a starting structure, not a finished taxonomy. Read it for the decisions it forces: how many levels, what each level requires, and how a label turns into enforcement and into rules for AI use. The pre-filled examples are suggestions to adapt.</p></div>
+    </div>
+    <section class="prose">
+      <div class="table-wrap"><table class="form"><tbody>
+        <tr><th scope="row">Organization / scope</th><td class="blank"></td></tr>
+        <tr><th scope="row">Classification owner</th><td class="blank"></td></tr>
+        <tr><th scope="row">Version and date</th><td class="blank"></td></tr>
+        <tr><th scope="row">Approved by</th><td class="blank"></td></tr>
+      </tbody></table></div>
+      <h2>1. Classification levels</h2>
+      <p>The four levels below are a common starting point. Rename, merge, or split them to fit your organization, but keep the number small. Every additional level is another decision every employee has to make correctly.</p>
+    </section>
+    <section class="wide">
+      <div class="table-wrap"><table><caption>Suggested starting structure: adapt before use</caption>
+        <thead><tr><th>Level</th><th>Definition</th><th>Typical examples</th><th>Who may access</th><th>Handling</th><th>Label protection</th><th>DLP behavior</th><th>AI use</th></tr></thead>
+        <tbody>
+          <tr><td><span class="sev sev-low">Public</span></td><td>Approved for release outside the organization</td><td>Published reports, marketing content, public web pages</td><td>Anyone</td><td>No restrictions</td><td>None</td><td>None</td><td>Any tool</td></tr>
+          <tr><td>Internal</td><td>General business information not intended for the public</td><td>Internal procedures, project plans, org-wide announcements</td><td>All staff and approved contractors</td><td>Do not share externally without owner approval</td><td>Optional footer marking</td><td>Warn on external sharing</td><td>Approved AI tools</td></tr>
+          <tr><td><span class="sev sev-med">Confidential</span></td><td>Disclosure could harm the organization, customers, or individuals</td><td>Customer and supplier data, contracts, most personal data, financial results before release</td><td>Named groups with a business need</td><td>Share externally only under agreement; encrypt in transit and at rest</td><td>Header or footer marking; encryption for sensitive sublabels</td><td>Block or require justification for external sharing</td><td>Approved enterprise AI tools with contractual data protection only</td></tr>
+          <tr><td><span class="sev sev-high">Restricted</span></td><td>Disclosure could cause serious harm or breach legal obligations</td><td>Compensation, health and other special-category personal data, government identifiers, credentials, M&amp;A material</td><td>Named individuals only</td><td>Encryption required; no external sharing without senior approval</td><td>Marking and encryption</td><td>Block external sharing; alert security</td><td>Only with specific written approval</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+    <section class="prose">
+      <h2>2. Sublabels (optional)</h2>
+      <p>Use sublabels only where handling actually differs, for example "Confidential: All staff" versus "Confidential: Named recipients".</p>
+    </section>
+    <section class="wide">
+      <div class="table-wrap"><table>
+        <thead><tr><th>Parent level</th><th>Sublabel</th><th>What is different</th><th>Protection applied</th><th>Owner</th></tr></thead>
+        <tbody>
+          <tr><td class="blank"></td><td class="blank"></td><td class="blank"></td><td class="blank"></td><td class="blank"></td></tr>
+          <tr><td class="blank"></td><td class="blank"></td><td class="blank"></td><td class="blank"></td><td class="blank"></td></tr>
+          <tr><td class="blank"></td><td class="blank"></td><td class="blank"></td><td class="blank"></td><td class="blank"></td></tr>
+          <tr><td class="blank"></td><td class="blank"></td><td class="blank"></td><td class="blank"></td><td class="blank"></td></tr>
+        </tbody>
+      </table></div>
+    </section>
+    <section class="prose">
+      <h2>3. Sensitive data types</h2>
+      <p>List the specific data types that determine classification. These become the detection rules for automatic labeling and DLP.</p>
+    </section>
+    <section class="wide">
+      <div class="table-wrap"><table>
+        <thead><tr><th>Data type</th><th>Example or pattern</th><th>Minimum level</th><th>Detection method</th><th>Data owner</th></tr></thead>
+        <tbody>
+          <tr><td>Government identifier</td><td>National ID or tax ID formats</td><td>Restricted</td><td>Built-in pattern match</td><td class="blank"></td></tr>
+          <tr><td class="blank"></td><td class="blank"></td><td class="blank"></td><td class="blank"></td><td class="blank"></td></tr>
+          <tr><td class="blank"></td><td class="blank"></td><td class="blank"></td><td class="blank"></td><td class="blank"></td></tr>
+          <tr><td class="blank"></td><td class="blank"></td><td class="blank"></td><td class="blank"></td><td class="blank"></td></tr>
+        </tbody>
+      </table></div>
+    </section>
+    <section class="prose">
+      <h2>4. Decisions to record</h2>
+      <ul class="checklist">
+        <li>Default label for new documents and email, if any</li>
+        <li>Whether labeling is mandatory, and for which content</li>
+        <li>Whether users may lower a label, and whether a justification is required</li>
+        <li>Which data types trigger automatic or recommended labeling</li>
+        <li>Whether labels apply to containers (sites, teams, groups) as well as files</li>
+        <li>How labels carry into downstream tools such as BI reports, exports, and AI assistants</li>
+        <li>How DLP policies use labels and sensitive data types, and what happens on a match (audit, warn, block)</li>
+      </ul>
+      <h2>5. Rollout notes</h2>
+      <ul>
+        <li>Start with the levels and a few high-value data types. Add sublabels later if needed.</li>
+        <li>Run DLP in audit or warn mode first, review the matches, then move to blocking.</li>
+        <li>Train people on how to choose a label, with examples from their own work.</li>
+        <li>Monitor label use, label downgrades, and DLP matches, and review the scheme at least annually.</li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="inner">
+      <p>&copy; 2026 John Fletcher, Fletcher Consulting Group.</p>
+
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Integration Data-Handling Checklist | John Fletcher</title>
+  <meta name="description" content="Design-time checklist for how an integration handles personal and confidential data: minimization, security, logging, integrity, lineage, and retention.">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <a class="brand" href="../index.html">John Fletcher <span>| Fletcher Consulting Group</span></a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../case-studies.html">Case studies</a></li>
+          <li><a href="../templates.html" aria-current="page">Templates</a></li>
+          <li><a href="../about.html">About</a></li>
+          <li><a href="../resume/John-Fletcher-Resume.pdf">Resume (PDF)</a></li>
+          <li><a href="https://www.linkedin.com/in/jfletcher/">LinkedIn</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="prose">
+      <h1>Integration Data-Handling Checklist</h1>
+      <p class="lede">A design review for any integration that moves personal or confidential data between systems. Use it before build, and again at release.</p>
+      <div class="callout"><p><strong>How to read this.</strong> Each section matches a point in a data flow where personal or confidential data commonly leaks or degrades: what is sent, how it is protected, what ends up in logs and error queues, and what happens when it should be deleted. A "no" is either a design change or a risk to record explicitly. Related case study: <a href="../projects/privacy-by-design-integration.html">privacy-by-design integration architecture</a>.</p></div>
+    </div>
+    <section class="prose">
+      <div class="table-wrap"><table class="form"><tbody>
+        <tr><th scope="row">Integration name</th><td class="blank"></td></tr>
+        <tr><th scope="row">Source → target</th><td class="blank"></td></tr>
+        <tr><th scope="row">Integration owner</th><td class="blank"></td></tr>
+        <tr><th scope="row">Highest data classification carried</th><td>☐ Public &nbsp; ☐ Internal &nbsp; ☐ Confidential &nbsp; ☐ Restricted</td></tr>
+        <tr><th scope="row">Stage</th><td>☐ Design &nbsp; ☐ Pre-release &nbsp; ☐ Periodic review</td></tr>
+        <tr><th scope="row">Completed by / date</th><td class="blank"></td></tr>
+      </tbody></table></div>
+      <h2>1. Purpose and minimization</h2>
+      <ul class="checklist">
+        <li>The business purpose of the integration is documented.</li>
+        <li>A field-level mapping lists every field sent, with a reason for each personal or confidential field.</li>
+        <li>Fields the target does not need are not sent.</li>
+        <li>Free-text fields are excluded unless needed, because they often contain unexpected personal data.</li>
+      </ul>
+      <h2>2. Classification and permission</h2>
+      <ul class="checklist">
+        <li>Each field in the mapping has a classification.</li>
+        <li>Data owners for the source and target have approved the flow.</li>
+        <li>The legal or contractual basis for sharing is confirmed, including any cross-border transfer.</li>
+      </ul>
+      <h2>3. Security in transit and at rest</h2>
+      <ul class="checklist">
+        <li>Data is encrypted in transit.</li>
+        <li>Staging areas, queues, and intermediate files are encrypted and access-restricted.</li>
+        <li>Connection credentials are held in a managed vault, not in code or configuration.</li>
+        <li>The integration&rsquo;s service identity meets the <a href="non-human-identity-checklist.html">non-human identity checklist</a>.</li>
+      </ul>
+      <h2>4. Logging and error handling</h2>
+      <ul class="checklist">
+        <li>Logs do not capture full payloads containing personal or confidential data, or the data is masked.</li>
+        <li>Error queues and retry stores have defined retention and restricted access.</li>
+        <li>Failed records have an owner and a resolution process.</li>
+      </ul>
+      <h2>5. Integrity and quality</h2>
+      <ul class="checklist">
+        <li>Record counts or control totals are reconciled between source and target.</li>
+        <li>Validation rules exist for key fields, and failures are reported.</li>
+        <li>Duplicate and late-arriving records have defined handling.</li>
+        <li>Failures alert a named team.</li>
+      </ul>
+      <h2>6. Lineage and change control</h2>
+      <ul class="checklist">
+        <li>The data flow is documented: source, transformations, and targets.</li>
+        <li>Lineage is recorded in the data catalog where one exists.</li>
+        <li>Changes to the mapping go through change control and data owner review.</li>
+      </ul>
+      <h2>7. Non-production environments</h2>
+      <ul class="checklist">
+        <li>Test environments use masked or synthetic data.</li>
+        <li>Production personal data is not copied to development or test without documented approval.</li>
+      </ul>
+      <h2>8. Retention and deletion</h2>
+      <ul class="checklist">
+        <li>Retention in the target matches the source policy for each data category.</li>
+        <li>Deletion and correction requests made in the source reach the target.</li>
+        <li>There is a plan to remove data from the target if the integration is retired.</li>
+      </ul>
+      <h2>Result</h2>
+      <div class="table-wrap"><table class="form"><tbody>
+        <tr><th scope="row">Decision</th><td>☐ Meets requirements &nbsp; ☐ Meets with conditions &nbsp; ☐ Does not meet</td></tr>
+        <tr><th scope="row">Gaps and actions (owner, due date)</th><td class="blank"></td></tr>
+        <tr><th scope="row">Risks accepted (link to risk register)</th><td class="blank"></td></tr>
+        <tr><th scope="row">Reviewed by / date</th><td class="blank"></td></tr>
+      </tbody></table></div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="inner">
+      <p>&copy; 2026 John Fletcher, Fletcher Consulting Group.</p>
+
+    </div>
+  </footer>
+</body>
+</html>

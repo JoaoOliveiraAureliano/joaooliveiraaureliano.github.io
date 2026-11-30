@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI-Ready Data Checklist | John Fletcher</title>
+  <meta name="description" content="A short, practical checklist for deciding whether a dataset is ready to use with an AI system.">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <a class="brand" href="../index.html">John Fletcher <span>| Fletcher Consulting Group</span></a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../case-studies.html">Case studies</a></li>
+          <li><a href="../templates.html" aria-current="page">Templates</a></li>
+          <li><a href="../about.html">About</a></li>
+          <li><a href="../resume/John-Fletcher-Resume.pdf">Resume (PDF)</a></li>
+          <li><a href="https://www.linkedin.com/in/jfletcher/">LinkedIn</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="prose">
+      <h1>AI-Ready Data Checklist</h1>
+      <p class="lede">Use this before a dataset is used to ground, train, fine-tune, or evaluate an AI system. Each "no" is either a gap to close or a risk to record and accept explicitly.</p>
+      <div class="callout"><p><strong>How to read this.</strong> Each item is phrased so that a "no" points to a specific gap. It is meant to be completed jointly by the data owner and the person proposing the AI use, so that permission, sensitivity, and quality questions are answered by someone accountable for the data.</p></div>
+
+      <div class="table-wrap">
+        <table class="form"><tbody>
+          <tr><th scope="row">Dataset / source</th><td class="blank"></td></tr>
+          <tr><th scope="row">AI system and intended use</th><td class="blank"></td></tr>
+          <tr><th scope="row">Completed by / date</th><td class="blank"></td></tr>
+        </tbody></table>
+      </div>
+
+      <h2>1. Ownership and permission</h2>
+      <ul class="checklist">
+        <li>A named data owner has approved this use.</li>
+        <li>The use is consistent with the purpose the data was collected for, and with any privacy notice or consent.</li>
+        <li>Contracts, licenses, and client agreements permit this use, including sharing with any AI vendor.</li>
+        <li>If the data includes third-party content, rights to use it with AI have been checked.</li>
+      </ul>
+
+      <h2>2. Sensitivity</h2>
+      <ul class="checklist">
+        <li>The dataset has a data classification, and the AI system is approved for that level.</li>
+        <li>Personal data has been identified, and only what is needed is included.</li>
+        <li>Special categories (for example, health, financial account, or government ID data) are excluded, or their inclusion is approved and documented.</li>
+        <li>Access controls on the source carry through to the AI system. Users cannot retrieve through the AI what they could not open directly.</li>
+      </ul>
+
+      <h2>3. Quality and fitness</h2>
+      <ul class="checklist">
+        <li>Known quality issues (gaps, duplicates, outdated records, inconsistent definitions) are documented.</li>
+        <li>The data is current enough for the intended use, and there is a defined refresh process.</li>
+        <li>Key fields and terms have agreed business definitions.</li>
+        <li>The data represents the population or situations the AI will be used for. Known gaps or under-represented groups are recorded.</li>
+        <li>For documents used to ground answers: superseded, draft, and duplicate versions are removed or clearly marked.</li>
+      </ul>
+
+      <h2>4. Lineage and traceability</h2>
+      <ul class="checklist">
+        <li>The source systems and transformations are documented well enough to trace an output back to its inputs.</li>
+        <li>The version or snapshot of data used is recorded.</li>
+        <li>Changes to the dataset will trigger a review of the AI system's outputs.</li>
+      </ul>
+
+      <h2>5. Retention and handling</h2>
+      <ul class="checklist">
+        <li>It is known where the data will be copied, cached, or indexed as a result of AI use, including at the vendor.</li>
+        <li>Retention and deletion for those copies match the organization's records policy.</li>
+        <li>There is a way to remove specific records if required (for example, a deletion request).</li>
+      </ul>
+
+      <h2>Result</h2>
+      <div class="table-wrap">
+        <table class="form"><tbody>
+          <tr><th scope="row">Decision</th><td>☐ Ready &nbsp; ☐ Ready with conditions &nbsp; ☐ Not ready</td></tr>
+          <tr><th scope="row">Gaps and actions (owner, due date)</th><td class="blank"></td></tr>
+          <tr><th scope="row">Risks accepted (link to risk register)</th><td class="blank"></td></tr>
+          <tr><th scope="row">Approved by / date</th><td class="blank"></td></tr>
+        </tbody></table>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="inner">
+      <p>&copy; 2026 John Fletcher, Fletcher Consulting Group.</p>
+    </div>
+  </footer>
+</body>
+</html>

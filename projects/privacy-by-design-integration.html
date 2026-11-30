@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy-by-Design Integration Architecture (Anonymized) | John Fletcher</title>
+  <meta name="description" content="Anonymized case study: privacy-by-design HR data integration architecture with a centralized HR data store, data classification, and lineage.">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <a class="brand" href="../index.html">John Fletcher <span>| Fletcher Consulting Group</span></a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../case-studies.html" aria-current="page">Case studies</a></li>
+          <li><a href="../templates.html">Templates</a></li>
+          <li><a href="../about.html">About</a></li>
+          <li><a href="../resume/John-Fletcher-Resume.pdf">Resume (PDF)</a></li>
+          <li><a href="https://www.linkedin.com/in/jfletcher/">LinkedIn</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="notice" role="note">
+      <strong>Anonymized Example</strong>
+      Based on real work. Employer names, organization-specific details, and company figures have been removed.
+    </div>
+
+    <div class="prose">
+      <h1>Privacy-by-Design Integration Architecture for HR Data</h1>
+      <p class="meta">Timeframe: 2016 to 2026 · Platforms: MuleSoft Anypoint, Azure Data Factory, Azure Logic Apps</p>
+
+      <div class="callout"><p><strong>How to read this.</strong> Read this for where privacy controls sit in an integration architecture: in the design of each data flow, not in a separate policy document. The <a href="../templates/integration-data-handling-checklist.html">integration data-handling checklist</a> turns the same approach into a reusable design review.</p></div>
+
+      <nav class="toc" aria-label="Contents">
+        <strong>Contents</strong>
+        <ol>
+          <li><a href="#situation">Situation</a></li>
+          <li><a href="#scope">Scope</a></li>
+          <li><a href="#approach">Approach</a></li>
+          <li><a href="#outcomes">Outcomes</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="situation">Situation</h2>
+      <p>A large global organization&rsquo;s HR data moved between a core HRIS and many downstream systems: talent management, compensation, learning, BI and data science, identity and access management, and master data management. The organization also grew through acquisitions, each bringing its own HR systems and data to bring across.</p>
+      <p>Every one of those connections is a point where personal data can be over-shared, mishandled, or lost, and the employee population spanned jurisdictions with different privacy requirements. Responsibility for the data was also spread across functions: IT, Security, Ethics, HR, Payroll, and Audit each had a stake in how it was handled.</p>
+
+      <h2 id="scope">Scope</h2>
+      <ul>
+        <li>Architected and delivered a centralized enterprise HR data store integrating the core HRIS with talent management, compensation, learning, BI and data science, IAM, and MDM platforms.</li>
+        <li>Modernized cloud-based HR integrations using privacy-by-design, data classification, and global compliance controls.</li>
+        <li>Architected cloud-native, API-led HR and IT integrations with data lineage, using MuleSoft Anypoint, Azure Data Factory, and Azure Logic Apps.</li>
+        <li>Delivered acquisition integrations with full data integrity, using Lean and Agile methods.</li>
+        <li>Served as primary liaison across IT, Security, Ethics, HR, Payroll, and Audit to align stakeholders on responsible data practices.</li>
+      </ul>
+
+      <h2 id="approach">Approach</h2>
+      <p>Privacy was treated as a property of each data flow rather than a policy applied after the fact. Data classification informed what each integration was allowed to carry and how it had to be protected, so the controls were part of the integration design.</p>
+      <p>A centralized HR data store gave downstream systems one governed source instead of many separate point-to-point feeds from the HRIS. That made it possible to apply classification, access, and lineage consistently, and to see where each category of HR data went.</p>
+      <p>API-led integration separated access to systems of record from the business logic built on top, so controls could be applied at defined layers. Lineage was captured as part of the integrations so that data could be traced from source to target.</p>
+      <p>For acquisitions, the goal was full data integrity: every record accounted for between the source and target systems. The functions with a stake in HR data were brought into the work as a group, so privacy, security, ethics, payroll, and audit concerns were settled during design rather than raised at sign-off.</p>
+
+      <h2 id="outcomes">Outcomes</h2>
+      <ul>
+        <li>A centralized enterprise HR data store serving talent, compensation, learning, analytics, identity, and master data platforms.</li>
+        <li>Cloud HR integrations built with privacy-by-design and classification controls, with no major compliance incidents.</li>
+        <li>Acquisition integrations delivered with full data integrity.</li>
+        <li>An API-led integration architecture with data lineage, on MuleSoft and Azure integration services.</li>
+        <li>A working cross-functional channel between IT, Security, Ethics, HR, Payroll, and Audit for responsible data decisions.</li>
+      </ul>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="inner">
+      <p>&copy; 2026 John Fletcher, Fletcher Consulting Group.</p>
+      <p>Anonymized example. Organization-specific details have been removed.</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI System Inventory and Intake Template | John Fletcher</title>
+  <meta name="description" content="Blank AI system inventory and intake template: one record per AI system.">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <a class="brand" href="../index.html">John Fletcher <span>| Fletcher Consulting Group</span></a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../case-studies.html">Case studies</a></li>
+          <li><a href="../templates.html" aria-current="page">Templates</a></li>
+          <li><a href="../about.html">About</a></li>
+          <li><a href="../resume/John-Fletcher-Resume.pdf">Resume (PDF)</a></li>
+          <li><a href="https://www.linkedin.com/in/jfletcher/">LinkedIn</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h1>AI System Inventory and Intake</h1>
+    <p class="lede">Complete one record for each AI system, whether built in-house, bought, or embedded in other software. Use it as an intake form for new requests and as the standing inventory entry afterward.</p>
+      <div class="callout"><p><strong>How to read this.</strong> Look at the fields, not the formatting. The test is whether a completed record would let someone who has never seen the system decide how much scrutiny it needs. Fields marked * are the minimum for an inventory entry.</p></div>
+
+    <div class="callout no-print">
+      <p><strong>How to use:</strong> Print this page or save it as PDF, or copy the tables into a spreadsheet with one row per system. Fields marked * are the minimum for an inventory entry. Leave nothing blank: write "Unknown" or "N/A" so gaps are visible.</p>
+    </div>
+
+    <section class="wide">
+      <h2>1. Identification</h2>
+      <div class="table-wrap"><table class="form"><tbody>
+        <tr><th scope="row">System name *</th><td class="blank"></td></tr>
+        <tr><th scope="row">Inventory ID *</th><td class="blank"></td></tr>
+        <tr><th scope="row">Status *</th><td>☐ Proposed &nbsp; ☐ Pilot &nbsp; ☐ In production &nbsp; ☐ Retired</td></tr>
+        <tr><th scope="row">Date of entry / last update</th><td class="blank"></td></tr>
+        <tr><th scope="row">Source</th><td>☐ Built in-house &nbsp; ☐ Purchased product &nbsp; ☐ AI feature in existing software &nbsp; ☐ Open-source model</td></tr>
+      </tbody></table></div>
+
+      <h2>2. Purpose and use</h2>
+      <div class="table-wrap"><table class="form"><tbody>
+        <tr><th scope="row">Business purpose *<br><span class="meta">What problem does it solve?</span></th><td class="blank"></td></tr>
+        <tr><th scope="row">Intended uses</th><td class="blank"></td></tr>
+        <tr><th scope="row">Prohibited or out-of-scope uses</th><td class="blank"></td></tr>
+        <tr><th scope="row">Users (roles and approximate number)</th><td class="blank"></td></tr>
+        <tr><th scope="row">People affected by outputs<br><span class="meta">Customers, employees, public?</span></th><td class="blank"></td></tr>
+        <tr><th scope="row">Role of AI in decisions *</th><td>☐ Informational only &nbsp; ☐ Supports a human decision &nbsp; ☐ Makes or executes decisions automatically</td></tr>
+        <tr><th scope="row">Expected benefit and how it will be measured</th><td class="blank"></td></tr>
+      </tbody></table></div>
+
+      <h2>3. Ownership</h2>
+      <div class="table-wrap"><table class="form"><tbody>
+        <tr><th scope="row">Business owner * <br><span class="meta">Accountable for use and outcomes</span></th><td class="blank"></td></tr>
+        <tr><th scope="row">Technical owner *</th><td class="blank"></td></tr>
+        <tr><th scope="row">Data owner(s)</th><td class="blank"></td></tr>
+        <tr><th scope="row">Escalation contact for incidents</th><td class="blank"></td></tr>
+      </tbody></table></div>
+
+      <h2>4. Data</h2>
+      <div class="table-wrap"><table class="form"><tbody>
+        <tr><th scope="row">Data inputs (sources and types) *</th><td class="blank"></td></tr>
+        <tr><th scope="row">Data classification (highest level)</th><td>☐ Public &nbsp; ☐ Internal &nbsp; ☐ Confidential &nbsp; ☐ Restricted</td></tr>
+        <tr><th scope="row">Contains personal data?</th><td>☐ No &nbsp; ☐ Yes: types: ____________________</td></tr>
+        <tr><th scope="row">Contains client or third-party data under contractual limits?</th><td>☐ No &nbsp; ☐ Yes: reference: ____________________</td></tr>
+        <tr><th scope="row">Used to train or fine-tune a model?</th><td>☐ No &nbsp; ☐ Yes, by us &nbsp; ☐ Yes, by vendor &nbsp; ☐ Unknown</td></tr>
+        <tr><th scope="row">Outputs stored where, and for how long?</th><td class="blank"></td></tr>
+        <tr><th scope="row">AI-ready data checklist completed?</th><td>☐ Yes &nbsp; ☐ No &nbsp; ☐ N/A</td></tr>
+      </tbody></table></div>
+
+      <h2>5. Vendor and technical</h2>
+      <div class="table-wrap"><table class="form"><tbody>
+        <tr><th scope="row">Vendor and product / model</th><td class="blank"></td></tr>
+        <tr><th scope="row">Hosting / data location</th><td class="blank"></td></tr>
+        <tr><th scope="row">Contract and data processing agreement in place?</th><td>☐ Yes &nbsp; ☐ No &nbsp; ☐ In progress</td></tr>
+        <tr><th scope="row">Vendor uses our data for training?</th><td>☐ No (contractually confirmed) &nbsp; ☐ Yes &nbsp; ☐ Unknown</td></tr>
+        <tr><th scope="row">Integrations / connected systems</th><td class="blank"></td></tr>
+        <tr><th scope="row">Access control (SSO, roles)</th><td class="blank"></td></tr>
+        <tr><th scope="row">Logging available and enabled?</th><td>☐ Yes &nbsp; ☐ No</td></tr>
+      </tbody></table></div>
+
+      <h2>6. Risk and impact</h2>
+      <div class="table-wrap"><table class="form"><tbody>
+        <tr><th scope="row">Risk tier *</th><td>☐ Low &nbsp; ☐ Medium &nbsp; ☐ High &nbsp; <span class="meta">(see guide below)</span></td></tr>
+        <tr><th scope="row">Main risks identified<br><span class="meta">Link to risk register IDs</span></th><td class="blank"></td></tr>
+        <tr><th scope="row">Applicable laws, regulations, or contractual obligations</th><td class="blank"></td></tr>
+        <tr><th scope="row">What happens if the output is wrong?</th><td class="blank"></td></tr>
+      </tbody></table></div>
+
+      <h2>7. Controls and oversight</h2>
+      <div class="table-wrap"><table class="form"><tbody>
+        <tr><th scope="row">Human review step (who, when)</th><td class="blank"></td></tr>
+        <tr><th scope="row">Key controls in place</th><td class="blank"></td></tr>
+        <tr><th scope="row">Monitoring (what is measured, how often, by whom)</th><td class="blank"></td></tr>
+        <tr><th scope="row">User training required?</th><td>☐ Yes &nbsp; ☐ No</td></tr>
+        <tr><th scope="row">How to pause or switch off</th><td class="blank"></td></tr>
+      </tbody></table></div>
+
+      <h2>8. Approval and review</h2>
+      <div class="table-wrap"><table class="form"><tbody>
+        <tr><th scope="row">Decision *</th><td>☐ Approved &nbsp; ☐ Approved with conditions &nbsp; ☐ Not approved &nbsp; ☐ Deferred</td></tr>
+        <tr><th scope="row">Conditions</th><td class="blank"></td></tr>
+        <tr><th scope="row">Approved by (name, role, date) *</th><td class="blank"></td></tr>
+        <tr><th scope="row">Next review date *</th><td class="blank"></td></tr>
+      </tbody></table></div>
+    </section>
+
+    <section class="prose">
+      <h2>Risk tier guide</h2>
+      <p>Adjust these to your organization. The point is to apply consistent levels of scrutiny, not to score precisely.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Tier</th><th>Typical characteristics</th><th>Suggested review</th></tr></thead>
+        <tbody>
+          <tr><td><span class="sev sev-low">Low</span></td><td>Internal use; no personal or confidential data; output is informational and always reviewed</td><td>Inventory entry and owner sign-off</td></tr>
+          <tr><td><span class="sev sev-med">Medium</span></td><td>Confidential or personal data involved, or output reaches customers after human review</td><td>Lightweight governance review; risk register entries; monitoring plan</td></tr>
+          <tr><td><span class="sev sev-high">High</span></td><td>Affects decisions about individuals (credit, employment, health, access to services), acts automatically, or is subject to specific regulation</td><td>Full review, including testing for accuracy and bias; senior approval; ongoing monitoring</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="inner">
+      <p>&copy; 2026 John Fletcher, Fletcher Consulting Group.</p>
+    </div>
+  </footer>
+</body>
+</html>

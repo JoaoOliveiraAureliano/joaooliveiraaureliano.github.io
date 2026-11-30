@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Enterprise Identity Platform (Anonymized) | John Fletcher</title>
+  <meta name="description" content="Anonymized case study: greenfield Microsoft Active Directory build and consolidation of six legacy regional domains.">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <a class="brand" href="../index.html">John Fletcher <span>| Fletcher Consulting Group</span></a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../case-studies.html" aria-current="page">Case studies</a></li>
+          <li><a href="../templates.html">Templates</a></li>
+          <li><a href="../about.html">About</a></li>
+          <li><a href="../resume/John-Fletcher-Resume.pdf">Resume (PDF)</a></li>
+          <li><a href="https://www.linkedin.com/in/jfletcher/">LinkedIn</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="notice" role="note">
+      <strong>Anonymized Example</strong>
+      Hypothetical / anonymized example. This case study reflects a composite of large-scale identity work. All organization-specific details have been removed.
+    </div>
+
+    <div class="prose">
+      <h1>Enterprise Identity Platform: Greenfield Build and Global Domain Consolidation</h1>
+      <p class="meta">Timeframe: 2012 to 2016 · Platform: Microsoft Active Directory, Exchange, and Lync/Skype for Business</p>
+
+      <div class="callout"><p><strong>How to read this.</strong> This is infrastructure work. It is included because identity is the control point that later data and AI governance depends on. Look at the sequencing: the administrative and security model was set before any legacy objects were brought in, and dependent services waited until the core directory was stable.</p></div>
+
+      <nav class="toc" aria-label="Contents">
+        <strong>Contents</strong>
+        <ol>
+          <li><a href="#situation">Situation</a></li>
+          <li><a href="#scope">Scope</a></li>
+          <li><a href="#approach">Approach</a></li>
+          <li><a href="#outcomes">Outcomes</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="situation">Situation</h2>
+      <p>A large multi-national organization required a new, clean Microsoft Active Directory environment to serve as the long-term identity foundation. The platform needed to support core directory services plus tightly coupled systems (messaging, real-time communications, and both internal and external DNS). Once the new environment was stable, six existing regional domains operating across five countries in North and South America and the Caribbean had to be migrated and retired.</p>
+
+      <h2 id="scope">Scope</h2>
+      <ul>
+        <li>Designed and built a full greenfield Active Directory forest, including site topology, OU structure, Group Policy model, and administrative delegation.</li>
+        <li>Integrated dependent services: Microsoft Exchange, Microsoft Lync/Skype for Business, public and private DNS, and related infrastructure components.</li>
+        <li>Planned and executed the consolidation of six legacy domains into the new authoritative domain.</li>
+        <li>Managed coexistence, cutover sequencing, and decommissioning of the legacy environments.</li>
+      </ul>
+
+      <h2 id="approach">Approach</h2>
+      <p>The work was treated as a single integrated program rather than separate infrastructure projects. A clean administrative and security model was established in the greenfield environment before any legacy objects were introduced. Migration waves were sequenced by region and business criticality to limit disruption, with explicit coexistence periods for messaging and authentication. Dependent services were brought online only after the core directory was stable and validated.</p>
+
+      <h2 id="outcomes">Outcomes</h2>
+      <ul>
+        <li>Replaced a fragmented, multi-domain environment with a single authoritative directory.</li>
+        <li>Reduced policy inconsistency and administrative overhead across regions.</li>
+        <li>Established a stable identity platform that subsequent application and infrastructure standardization efforts could rely on.</li>
+      </ul>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="inner">
+      <p>&copy; 2026 John Fletcher, Fletcher Consulting Group.</p>
+      <p>Anonymized example. Organization-specific details have been removed.</p>
+    </div>
+  </footer>
+</body>
+</html>

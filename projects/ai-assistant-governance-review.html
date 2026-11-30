@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Assistant Governance Review (Hypothetical) | John Fletcher</title>
+  <meta name="description" content="Hypothetical case study: a lightweight AI governance review for a 250-person professional services firm adopting a commercial generative AI assistant.">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <a class="brand" href="../index.html">John Fletcher <span>| Fletcher Consulting Group</span></a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../case-studies.html" aria-current="page">Case studies</a></li>
+          <li><a href="../templates.html">Templates</a></li>
+          <li><a href="../about.html">About</a></li>
+          <li><a href="../resume/John-Fletcher-Resume.pdf">Resume (PDF)</a></li>
+          <li><a href="https://www.linkedin.com/in/jfletcher/">LinkedIn</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="notice" role="note">
+      <strong>Hypothetical example created for portfolio purposes.</strong>
+      The firm, people, figures, and findings below are invented to demonstrate a review method. They do not describe a real client or a specific vendor product.
+    </div>
+
+    <h1>Lightweight AI Governance Review: Generative AI Assistant Adoption</h1>
+    <p class="lede">A 250-person professional services firm wants to give staff a commercial generative AI assistant. This review answers one question: should the firm proceed, and if so, under what conditions?</p>
+
+    <dl class="profile">
+      <dt>Client</dt><dd>"The Firm": accounting, tax, and advisory services; 250 staff across three offices (hypothetical)</dd>
+      <dt>Requested by</dt><dd>Chief Operating Officer</dd>
+      <dt>Decision owner</dt><dd>Executive Committee</dd>
+      <dt>Review type</dt><dd>Lightweight pre-adoption review (about two weeks of effort)</dd>
+      <dt>Inputs</dt><dd>Interviews with 9 staff across roles, vendor contract and documentation, current IT and data policies, sample of 20 engagement letters, informal staff survey</dd>
+    </dl>
+
+    <div class="callout"><p><strong>How to read this.</strong> This is a decision document, so start with the executive summary. It should tell you what to do and under what conditions. Then check that every risk has a named owner and a control, and that the 90-day plan could change the decision, including a stop option. The firm, people, and figures are invented.</p></div>
+
+    <nav class="toc" aria-label="Contents">
+      <strong>Contents</strong>
+      <ol>
+        <li><a href="#summary">Executive summary</a></li>
+        <li><a href="#profile">Use case and system profile</a></li>
+        <li><a href="#findings">Key findings</a></li>
+        <li><a href="#risks">Risk register</a></li>
+        <li><a href="#controls">Recommended controls</a></li>
+        <li><a href="#monitoring">90-day monitoring outline</a></li>
+        <li><a href="#nist">NIST AI RMF mapping notes</a></li>
+        <li><a href="#limits">Assumptions and limitations</a></li>
+      </ol>
+    </nav>
+
+    <!-- ===================================================== -->
+    <section class="prose">
+      <h2 id="summary">1. Executive summary</h2>
+
+      <div class="callout">
+        <p><strong>Recommendation: Proceed with a controlled 90-day pilot (conditional approval).</strong></p>
+        <p>Approve a pilot of 40 users from three practice groups, starting only after the six pre-launch conditions below are met. Do not approve firm-wide rollout yet. Make the rollout decision at the Day 90 review, based on the evidence gathered during the pilot.</p>
+      </div>
+
+      <p><strong>Why not "no":</strong> Staff are already using free consumer AI tools on their own. In an informal survey, roughly one in three respondents said they had pasted work content into a consumer AI tool in the last month. Declining to provide a sanctioned tool would leave that risk in place with no controls and no visibility.</p>
+      <p><strong>Why not a full rollout:</strong> Three gaps need to close first. The firm has no AI use policy. Some engagement letters restrict how client data may be shared with third parties, and nobody has a list of which ones. And file-share permissions are inconsistent, so connecting the assistant to internal documents would expose content to people who should not see it.</p>
+
+      <h3>Conditions before the pilot starts</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>#</th><th>Condition</th><th>Owner</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>C1</td><td>AI acceptable use policy approved and acknowledged by every pilot user</td><td>COO</td></tr>
+            <tr><td>C2</td><td>Enterprise contract signed with terms confirming customer data is not used for model training, configured retention, and a data processing agreement</td><td>IT Director, General Counsel</td></tr>
+            <tr><td>C3</td><td>Restricted-client list produced from engagement letter review; pilot users told which clients' data may not be entered</td><td>General Counsel</td></tr>
+            <tr><td>C4</td><td>Single sign-on enforced, admin audit logging enabled, file-share and email connectors disabled</td><td>IT Director</td></tr>
+            <tr><td>C5</td><td>Known consumer AI sites blocked or warned on managed devices, with the sanctioned tool offered as the alternative</td><td>IT Director</td></tr>
+            <tr><td>C6</td><td>One-hour training completed by every pilot user, covering policy, verification of outputs, and how to report problems</td><td>Risk &amp; Quality Partner</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Conditions before any wider rollout</h3>
+      <ul>
+        <li>Day 90 metrics meet the thresholds in Section 6, with no unresolved high-severity incidents.</li>
+        <li>Engagement letter template updated so new engagements address AI-assisted work.</li>
+        <li>File-share permissions remediated before any connector to internal documents is considered.</li>
+      </ul>
+
+      <h3>Decision requested</h3>
+      <p>The Executive Committee is asked to approve the pilot on the conditions above, confirm the named owners, and set the Day 90 review date.</p>
+    </section>
+
+    <!-- ===================================================== -->
+    <section class="prose">
+      <h2 id="profile">2. Use case and system profile</h2>
+
+      <div class="table-wrap">
+        <table class="form">
+          <tbody>
+            <tr><th scope="row">System</th><td>Commercial generative AI assistant, enterprise tier, delivered as SaaS. Chat interface with document upload. Optional connectors to email and file storage (disabled for the pilot).</td></tr>
+            <tr><th scope="row">Type of AI</th><td>General-purpose large language model, provided and hosted by the vendor. The Firm does not train or fine-tune the model.</td></tr>
+            <tr><th scope="row">Business owner</th><td>COO</td></tr>
+            <tr><th scope="row">Technical owner</th><td>IT Director</td></tr>
+            <tr><th scope="row">Users (pilot)</th><td>40 staff: 15 tax, 15 advisory, 10 operations and marketing. Mix of junior and senior staff.</td></tr>
+            <tr><th scope="row">Expected benefit</th><td>Time saved on first drafts, summarization, and internal communications. Not yet quantified; the pilot will measure it.</td></tr>
+            <tr><th scope="row">Data in scope</th><td>Internal firm documents; client information for clients not on the restricted list; publicly available information.</td></tr>
+            <tr><th scope="row">Data out of scope</th><td>Data for restricted clients; payment card data; government identifiers (for example, tax ID numbers); HR records about individuals.</td></tr>
+            <tr><th scope="row">Decision impact</th><td>Advisory only. The assistant does not take actions, send messages, or make decisions. A person reviews every output before it is used.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Approved uses (pilot)</h3>
+      <ul>
+        <li>Drafting internal emails, memos, and meeting notes</li>
+        <li>Summarizing long documents, including client documents for non-restricted clients</li>
+        <li>Producing first drafts of proposals and marketing content, subject to normal review</li>
+        <li>Explaining concepts or suggesting research directions, to be verified against authoritative sources</li>
+      </ul>
+
+      <h3>Prohibited uses</h3>
+      <ul>
+        <li>Producing final technical positions (tax treatment, accounting conclusions, audit judgments) without independent verification by a qualified professional</li>
+        <li>Citing the assistant as a source in any client deliverable</li>
+        <li>Making or supporting decisions about individuals: hiring, performance, compensation, or discipline</li>
+        <li>Entering any data listed as out of scope above</li>
+        <li>Connecting the assistant to other systems or enabling plugins without IT approval</li>
+      </ul>
+    </section>
+
+    <!-- ===================================================== -->
+    <section class="prose">
+      <h2 id="findings">3. Key findings</h2>
+      <ol>
+        <li><strong>Unsanctioned use is already happening.</strong> About a third of survey respondents reported using consumer AI tools for work. These tools may retain or use input data under consumer terms. This is the most immediate risk, and it exists today regardless of this decision.</li>
+        <li><strong>Engagement letters are inconsistent.</strong> Of the 20 letters sampled, 4 contained clauses restricting disclosure of client information to third parties without consent. There is no central record of which clients have such terms.</li>
+        <li><strong>Internal file permissions are too broad.</strong> Several shared folders containing client and HR material are readable by all staff. That is a pre-existing problem, but an AI connector that searches across files would make it much easier to exploit by accident.</li>
+        <li><strong>No AI policy exists.</strong> Current IT and data policies do not address generative AI.</li>
+        <li><strong>The existing quality review process is a strength.</strong> Client deliverables already require partner review. That gives the Firm a working human-oversight control to build on, rather than one to invent.</li>
+      </ol>
+    </section>
+
+    <!-- ===================================================== -->
+    <section class="wide">
+      <h2 id="risks">4. Risk register</h2>
+      <p class="prose">Likelihood and impact are rated High, Medium, or Low based on interviews and document review, not on measured incident data. Residual rating assumes the recommended controls are in place and working.</p>
+
+      <div class="table-wrap">
+        <table>
+          <caption>Risk register: generative AI assistant pilot (hypothetical)</caption>
+          <thead>
+            <tr>
+              <th>ID</th><th>Risk</th><th>Likelihood</th><th>Impact</th><th>Inherent</th><th>Owner</th><th>Key controls</th><th>Residual</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>R1</td>
+              <td>Staff continue to enter client data into consumer AI tools outside firm control</td>
+              <td>High</td><td>High</td><td><span class="sev sev-high">High</span></td>
+              <td>IT Director</td>
+              <td>Sanctioned tool provided; consumer AI sites blocked or warned; policy acknowledgment</td>
+              <td><span class="sev sev-med">Medium</span></td>
+            </tr>
+            <tr>
+              <td>R2</td>
+              <td>Client data entered in breach of engagement letter restrictions</td>
+              <td>Medium</td><td>High</td><td><span class="sev sev-high">High</span></td>
+              <td>General Counsel</td>
+              <td>Restricted-client list; training; updated engagement letter template</td>
+              <td><span class="sev sev-med">Medium</span></td>
+            </tr>
+            <tr>
+              <td>R3</td>
+              <td>Inaccurate output (invented figures, wrong rules, false citations) reaches a client deliverable</td>
+              <td>High</td><td>High</td><td><span class="sev sev-high">High</span></td>
+              <td>Risk &amp; Quality Partner</td>
+              <td>Prohibited use for final technical positions; mandatory verification; existing partner review; monthly output sampling</td>
+              <td><span class="sev sev-med">Medium</span></td>
+            </tr>
+            <tr>
+              <td>R4</td>
+              <td>Assistant exposes overshared internal documents through file connectors</td>
+              <td>High</td><td>High</td><td><span class="sev sev-high">High</span></td>
+              <td>IT Director</td>
+              <td>Connectors disabled for pilot; permissions remediation required before enabling</td>
+              <td><span class="sev sev-low">Low</span></td>
+            </tr>
+            <tr>
+              <td>R5</td>
+              <td>Vendor retains, uses, or exposes firm data contrary to expectations (training use, retention, subprocessors)</td>
+              <td>Low</td><td>High</td><td><span class="sev sev-med">Medium</span></td>
+              <td>IT Director</td>
+              <td>Enterprise contract and data processing agreement; retention configured; vendor security report reviewed annually</td>
+              <td><span class="sev sev-low">Low</span></td>
+            </tr>
+            <tr>
+              <td>R6</td>
+              <td>Personal data about individuals processed without an appropriate basis or notice</td>
+              <td>Medium</td><td>Medium</td><td><span class="sev sev-med">Medium</span></td>
+              <td>Privacy Lead</td>
+              <td>Out-of-scope data list; privacy notice review; data minimization guidance in training</td>
+              <td><span class="sev sev-low">Low</span></td>
+            </tr>
+            <tr>
+              <td>R7</td>
+              <td>Assistant used to support decisions about employees, introducing bias or unfairness</td>
+              <td>Low</td><td>High</td><td><span class="sev sev-med">Medium</span></td>
+              <td>HR Director</td>
+              <td>Explicit prohibition in policy; HR records out of scope; covered in training</td>
+              <td><span class="sev sev-low">Low</span></td>
+            </tr>
+            <tr>
+              <td>R8</td>
+              <td>Malicious or misleading instructions hidden in uploaded third-party documents distort summaries (prompt injection)</td>
+              <td>Low</td><td>Medium</td><td><span class="sev sev-low">Low</span></td>
+              <td>IT Director</td>
+              <td>No plugins or actions enabled; human review of outputs; awareness in training</td>
+              <td><span class="sev sev-low">Low</span></td>
+            </tr>
+            <tr>
+              <td>R9</td>
+              <td>Junior staff rely on the assistant and do not develop core technical judgment</td>
+              <td>Medium</td><td>Medium</td><td><span class="sev sev-med">Medium</span></td>
+              <td>Learning &amp; Development Lead</td>
+              <td>Prohibited use for final technical positions; reviewer feedback; revisit at Day 90</td>
+              <td><span class="sev sev-med">Medium</span></td>
+            </tr>
+            <tr>
+              <td>R10</td>
+              <td>Insufficient records to respond to a client or regulator question about how AI was used</td>
+              <td>Medium</td><td>Medium</td><td><span class="sev sev-med">Medium</span></td>
+              <td>IT Director</td>
+              <td>Admin audit logs enabled; log retention aligned to records policy</td>
+              <td><span class="sev sev-low">Low</span></td>
+            </tr>
+            <tr>
+              <td>R11</td>
+              <td>Licensing cost exceeds value; benefits are assumed but not measured</td>
+              <td>Medium</td><td>Low</td><td><span class="sev sev-low">Low</span></td>
+              <td>COO</td>
+              <td>Pilot limited to 40 seats; usage and time-saved data collected; Day 90 decision gate</td>
+              <td><span class="sev sev-low">Low</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="prose meta">R1 and R3 remain at Medium residual risk. That is acceptable for a pilot because both are partly pre-existing and both are measured during the pilot. They should be re-rated at Day 90 before any rollout decision.</p>
+    </section>
+
+    <!-- ===================================================== -->
+    <section class="wide">
+      <h2 id="controls">5. Recommended controls</h2>
+      <p class="prose">Controls are grouped by type. Timing shows whether each must be in place before the pilot starts (Pre-pilot), during the pilot, or before any wider rollout.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Area</th><th>Control</th><th>Addresses</th><th>Owner</th><th>Timing</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Governance</td><td>AI acceptable use policy with approved and prohibited uses and out-of-scope data</td><td>R1, R2, R3, R6, R7</td><td>COO</td><td>Pre-pilot</td></tr>
+            <tr><td>Governance</td><td>Named owners for the system and each risk, confirmed by the Executive Committee</td><td>All</td><td>COO</td><td>Pre-pilot</td></tr>
+            <tr><td>Governance</td><td>Entry for this system in an AI system inventory, reviewed at least annually</td><td>All</td><td>IT Director</td><td>Pre-pilot</td></tr>
+            <tr><td>Legal</td><td>Engagement letter review and restricted-client list</td><td>R2</td><td>General Counsel</td><td>Pre-pilot</td></tr>
+            <tr><td>Legal</td><td>Engagement letter template updated to address AI-assisted work</td><td>R2</td><td>General Counsel</td><td>Before rollout</td></tr>
+            <tr><td>Vendor</td><td>Enterprise contract, data processing agreement, no-training-on-customer-data term, retention setting confirmed</td><td>R5</td><td>IT Director</td><td>Pre-pilot</td></tr>
+            <tr><td>Technical</td><td>SSO enforced; access limited to pilot group; admin audit logs on</td><td>R1, R10</td><td>IT Director</td><td>Pre-pilot</td></tr>
+            <tr><td>Technical</td><td>Connectors and plugins disabled</td><td>R4, R8</td><td>IT Director</td><td>Pre-pilot</td></tr>
+            <tr><td>Technical</td><td>Consumer AI sites blocked or warned on managed devices</td><td>R1</td><td>IT Director</td><td>Pre-pilot</td></tr>
+            <tr><td>Data</td><td>File-share permissions review and remediation</td><td>R4</td><td>IT Director</td><td>Before rollout</td></tr>
+            <tr><td>Human oversight</td><td>Mandatory verification of AI-assisted content; existing partner review of all client deliverables continues unchanged</td><td>R3, R9</td><td>Risk &amp; Quality Partner</td><td>Pre-pilot</td></tr>
+            <tr><td>Human oversight</td><td>Monthly sample review of AI-assisted work products for accuracy</td><td>R3</td><td>Risk &amp; Quality Partner</td><td>During pilot</td></tr>
+            <tr><td>People</td><td>One-hour training; policy acknowledgment recorded</td><td>R1, R2, R3, R6, R7, R8</td><td>Risk &amp; Quality Partner</td><td>Pre-pilot</td></tr>
+            <tr><td>Incident handling</td><td>Simple reporting route for AI-related issues, using the existing IT incident process; defined pause criteria</td><td>All</td><td>IT Director</td><td>Pre-pilot</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="prose"><strong>What is deliberately not recommended:</strong> a standing AI ethics board, a bespoke AI risk scoring tool, or automated content filtering. At this size and risk level, these would add cost and delay without improving on the controls above. They can be reconsidered if the Firm moves to higher-impact uses.</p>
+    </section>
+
+    <!-- ===================================================== -->
+    <section class="wide">
+      <h2 id="monitoring">6. 90-day monitoring outline</h2>
+
+      <h3>Activities by period</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Period</th><th>Focus</th><th>Activities</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Days 1 to 30</td><td>Adoption and early issues</td><td>Confirm all users trained and acknowledged; weekly check of usage and reported issues; first output sample review at Day 30; collect early user feedback</td></tr>
+            <tr><td>Days 31 to 60</td><td>Quality and compliance</td><td>Second output sample review; spot-check that restricted-client data is not appearing in sampled work; review consumer AI blocking logs for trend; start file-share permissions remediation</td></tr>
+            <tr><td>Days 61 to 90</td><td>Evidence for decision</td><td>Third sample review; user time-saved survey; re-rate risks R1 to R11; prepare Day 90 report with recommendation</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Metrics and thresholds</h3>
+      <p class="prose">Thresholds are starting points for the pilot, set by judgment rather than benchmarks. The Executive Committee should confirm or adjust them before launch.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Metric</th><th>Source</th><th>Target for rollout</th><th>Pause trigger</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Pilot users trained and acknowledged policy</td><td>Training records</td><td>100% before access</td><td>Any user with access who has not completed training</td></tr>
+            <tr><td>Confirmed entries of restricted-client or out-of-scope data</td><td>Incident reports, sample reviews</td><td>0</td><td>Any confirmed case triggers review; 2 or more pauses the pilot</td></tr>
+            <tr><td>Sampled work products with a material error that reached the reviewer</td><td>Monthly sample (about 20 items)</td><td>Fewer than 10%, and falling</td><td>Any material error that reached a client</td></tr>
+            <tr><td>Active weekly users</td><td>Vendor admin console</td><td>At least 60% of pilot group</td><td>Not a pause trigger; low use is an input to the value decision</td></tr>
+            <tr><td>Attempts to reach blocked consumer AI sites</td><td>Web filter logs</td><td>Clear downward trend from Day 1</td><td>Not a pause trigger; flat or rising trend means policy is not landing</td></tr>
+            <tr><td>Self-reported time saved per user per week</td><td>Day 90 survey</td><td>Reported as found; no target set</td><td>Not applicable</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="prose">
+        <p><strong>Note on sampling:</strong> Staff should be told in the policy that AI-assisted work may be sampled for quality review. Sampling should look at work products, not browse individual chat histories, unless investigating a reported incident.</p>
+        <p><strong>Day 90 decision options:</strong> (a) proceed to firm-wide rollout with the rollout conditions met; (b) extend the pilot with specific changes; or (c) stop and decommission, with data deletion confirmed by the vendor.</p>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <section class="wide">
+      <h2 id="nist">7. NIST AI RMF mapping notes</h2>
+      <p class="prose">The NIST AI Risk Management Framework (AI RMF 1.0) organizes AI risk activities into four functions: Govern, Map, Measure, and Manage. This review was not structured around the framework, but it lines up with it as follows. Specific subcategory identifiers are intentionally not cited here.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Function</th><th>What the function covers</th><th>Where it appears in this review</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Govern</strong></td><td>Policies, accountability, roles, and organizational culture for managing AI risk</td><td>Acceptable use policy; named owners; Executive Committee as decision owner; training; AI system inventory entry</td></tr>
+            <tr><td><strong>Map</strong></td><td>Understanding context: intended purpose, users, data, and potential impacts</td><td>Use case and system profile; approved and prohibited uses; data in and out of scope; key findings on engagement letters and file permissions</td></tr>
+            <tr><td><strong>Measure</strong></td><td>Assessing, analyzing, and tracking identified risks</td><td>Risk ratings; monthly output sampling; pilot metrics and thresholds</td></tr>
+            <tr><td><strong>Manage</strong></td><td>Prioritizing and acting on risks, including response and recovery</td><td>Controls with timing; pause triggers; incident reporting route; Day 90 decision gate including a stop option</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="prose">NIST has also published a Generative AI Profile as a companion to the AI RMF (NIST AI 600-1). Several risks in this register, such as inaccurate output (R3), data privacy (R6), and information security (R5, R8), correspond to risk areas described there. A fuller review could use that profile as a cross-check for gaps.</p>
+    </section>
+
+    <!-- ===================================================== -->
+    <section class="prose">
+      <h2 id="limits">8. Assumptions and limitations</h2>
+      <ul>
+        <li>Vendor commitments (no training on customer data, retention controls, audit logging) are assumed to be available in the enterprise tier. They must be confirmed in the signed contract and the admin settings, not taken from marketing material.</li>
+        <li>Risk ratings are qualitative and based on a short review. They are meant to support a pilot decision, not a firm-wide one.</li>
+        <li>This review does not include legal advice on specific regulations or professional standards. General Counsel should confirm whether any professional body guidance applies to the Firm's use.</li>
+        <li>The review covers one general-purpose assistant. AI features embedded in other software the Firm uses (for example, tax or audit platforms) should be captured separately in the AI system inventory.</li>
+      </ul>
+      <p class="meta">Related templates: <a href="../templates/ai-system-inventory.html">AI system inventory</a> · <a href="../templates/risk-register.html">Risk register</a> · <a href="../templates/ai-ready-data-checklist.html">AI-ready data checklist</a></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="inner">
+      <p>&copy; 2026 John Fletcher, Fletcher Consulting Group.</p>
+      <p>Hypothetical example created for portfolio purposes. Not a description of a real client or vendor.</p>
+    </div>
+  </footer>
+</body>
+</html>

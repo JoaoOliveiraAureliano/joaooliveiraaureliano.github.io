@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI-Ready HR Data Foundation (Anonymized) | John Fletcher</title>
+  <meta name="description" content="Anonymized case study: governance standards, Microsoft Purview classification, and target-state design to make HR data ready for analytics and AI.">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <a class="brand" href="../index.html">John Fletcher <span>| Fletcher Consulting Group</span></a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../case-studies.html" aria-current="page">Case studies</a></li>
+          <li><a href="../templates.html">Templates</a></li>
+          <li><a href="../about.html">About</a></li>
+          <li><a href="../resume/John-Fletcher-Resume.pdf">Resume (PDF)</a></li>
+          <li><a href="https://www.linkedin.com/in/jfletcher/">LinkedIn</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="notice" role="note">
+      <strong>Anonymized Example</strong>
+      Based on real work. Employer names, organization-specific details, and company figures have been removed.
+    </div>
+
+    <div class="prose">
+      <h1>AI-Ready HR Data Foundation: Governance Standards, Classification, and Target-State Design</h1>
+      <p class="meta">Timeframe: 2023 to 2026 · Platforms: Microsoft Purview, Microsoft Fabric, Azure Synapse Analytics, MuleSoft Anypoint, Azure Data Factory, Azure Logic Apps</p>
+
+      <div class="callout"><p><strong>How to read this.</strong> Read this for how governance was positioned ahead of AI use rather than after it. The central idea is that classification drives enforcement, so protection follows the data. The outcomes are standards, designs, and plans, not a finished deployment. The <a href="../templates/data-classification-outline.html">data classification outline</a> and <a href="../templates/ai-ready-data-checklist.html">AI-ready data checklist</a> are the reusable versions.</p></div>
+
+      <nav class="toc" aria-label="Contents">
+        <strong>Contents</strong>
+        <ol>
+          <li><a href="#situation">Situation</a></li>
+          <li><a href="#scope">Scope</a></li>
+          <li><a href="#approach">Approach</a></li>
+          <li><a href="#outcomes">Outcomes</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="situation">Situation</h2>
+      <p>A large global organization wanted to use its HR data for analytics and for AI-enabled tools. HR data is among the most sensitive data an organization holds. It includes personal, compensation, and performance information, and it is subject to privacy law in every jurisdiction where employees work.</p>
+      <p>The data was spread across a core HRIS and connected talent, compensation, and learning systems, with integrations to BI, identity, and master data platforms. Before it could support AI use safely, the HR data domain needed consistent standards for quality, classification, privacy, and access, and a governed target environment to move into.</p>
+
+      <h2 id="scope">Scope</h2>
+      <ul>
+        <li>Defined enterprise HR data governance standards covering data quality, classification, privacy metadata, compliance, and secure handling.</li>
+        <li>Designed Microsoft Purview classification taxonomies, sensitivity label schemes, and DLP policy models, specifying how classification would drive enforcement for HR data.</li>
+        <li>Architected cloud-native, API-led HR and IT integrations with privacy-by-design and data lineage, using MuleSoft, Azure Data Factory, and Azure Logic Apps.</li>
+        <li>Designed the target-state migration of HR data into governed Microsoft Fabric and Azure Synapse Analytics environments.</li>
+        <li>Scoped AI permission models with HR and engineering teams.</li>
+        <li>Built and mentored a hybrid team combining HR and data engineering expertise.</li>
+      </ul>
+
+      <h2 id="approach">Approach</h2>
+      <p>Governance was treated as a precondition for AI use, not a follow-on task. Classification came first: the taxonomy and sensitivity labels defined what each category of HR data was and how it had to be handled, and the DLP policy models then tied enforcement to those labels. This meant protection would follow the data into the target environment instead of depending on where it happened to be stored.</p>
+      <p>Privacy and lineage were designed into the integrations rather than added later, so that each data flow could show where data came from, what it contained, and who could see it. Permission models for AI use were scoped jointly with HR, as the owner of the data decisions, and engineering, as the team that would enforce them.</p>
+      <p>The work was delivered as blueprints and staged project plans, so business units could adopt the governed foundation step by step rather than in a single cutover.</p>
+
+      <h2 id="outcomes">Outcomes</h2>
+      <ul>
+        <li>Enterprise governance standards for the HR data domain, covering quality, classification, privacy metadata, compliance, and secure handling.</li>
+        <li>A classification and labeling design in Microsoft Purview that links sensitivity labels to DLP enforcement for HR data.</li>
+        <li>A target-state design for moving HR data into governed Microsoft Fabric and Azure Synapse environments.</li>
+        <li>Blueprints and project plans for evolving the HR data domain into a governed, AI-ready foundation for analytics and business unit enablement.</li>
+        <li>A hybrid HR and data engineering team able to work through AI-related identity and permission risk.</li>
+      </ul>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="inner">
+      <p>&copy; 2026 John Fletcher, Fletcher Consulting Group.</p>
+      <p>Anonymized example. Organization-specific details have been removed.</p>
+    </div>
+  </footer>
+</body>
+</html>
