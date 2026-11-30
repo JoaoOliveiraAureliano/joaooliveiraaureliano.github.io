@@ -25,6 +25,8 @@ Every case study is labeled at the top as either **hypothetical** or **anonymize
 | `templates/non-human-identity-checklist.html` | Controls for service identities and AI agent identities |
 | `templates/integration-data-handling-checklist.html` | Design-time review of how an integration handles personal and confidential data |
 | `resume/John-Fletcher-Resume.pdf` | Standard resume (not anonymized; includes employer names) |
+| `templates/ai-incident-response-playbook.html` | Playbook for detecting, containing, and learning from AI incidents |
+| `templates/ai-use-policy-template.html` | Adaptable AI acceptable use policy for staff |
 | `css/style.css` | Shared stylesheet for all pages |
 | `.nojekyll` | Tells GitHub Pages to serve files as-is |
 

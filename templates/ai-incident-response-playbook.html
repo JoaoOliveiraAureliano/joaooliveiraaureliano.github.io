@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Incident Response Playbook | John Fletcher</title>
+  <meta name="description" content="Reusable playbook for AI incidents: what counts as one, severity levels, roles, containment, investigation, notification, recovery, and review.">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <a class="brand" href="../index.html">John Fletcher <span>| Fletcher Consulting Group</span></a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../case-studies.html">Case studies</a></li>
+          <li><a href="../templates.html" aria-current="page">Templates</a></li>
+          <li><a href="../about.html">About</a></li>
+          <li><a href="../resume/John-Fletcher-Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a></li>
+          <li><a href="https://www.linkedin.com/in/jfletcher/">LinkedIn</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="prose">
+      <h1>AI Incident Response Playbook</h1>
+      <p class="lede">A playbook for recognizing and responding to AI failures: harmful output, data exposure, unfair outcomes, and agents acting outside their scope. Use it alongside your existing security incident process, not instead of it.</p>
+      <div class="callout"><p><strong>How to read this.</strong> Read it for the sequence and the ownership. Containment comes before investigation, evidence is preserved, and every step has a named role. The AI-specific parts are the incident types, switching off a feature or revoking an agent&rsquo;s identity, and feeding the lessons back into the AI system inventory and risk register. Bracketed items are for your organization to fill in.</p></div>
+    </div>
+    <section class="prose">
+      <div class="table-wrap"><table class="form"><tbody>
+        <tr><th scope="row">Organization</th><td class="blank"></td></tr>
+        <tr><th scope="row">Playbook owner</th><td class="blank"></td></tr>
+        <tr><th scope="row">Version and date</th><td class="blank"></td></tr>
+        <tr><th scope="row">Approved by</th><td class="blank"></td></tr>
+        <tr><th scope="row">Next review date</th><td class="blank"></td></tr>
+      </tbody></table></div>
+      <h2>1. What counts as an AI incident</h2>
+      <p>An AI incident is any event where an AI system, or the way it is used, causes or could reasonably cause harm, a compliance breach, or a loss of control. Report anything that might qualify; triage decides whether it is one.</p>
+    </section>
+    <section class="wide">
+      <div class="table-wrap"><table>
+        <thead><tr><th>Type</th><th>Examples</th></tr></thead>
+        <tbody>
+          <tr><td>Harmful or inaccurate output</td><td>Wrong figures, invented facts, or inappropriate content reaches a customer, regulator, or decision</td></tr>
+          <tr><td>Data exposure</td><td>Restricted data entered into an unapproved tool; an assistant surfaces documents a user should not see; AI output contains personal data it should not</td></tr>
+          <tr><td>Unfair outcome</td><td>An AI-supported decision about people shows a pattern of different treatment across groups</td></tr>
+          <tr><td>Agent or automation out of scope</td><td>An AI agent takes an action it was not meant to, uses a tool it should not have, or acts on untrusted content</td></tr>
+          <tr><td>Security attack or misuse</td><td>Prompt injection, misuse of an agent&rsquo;s credentials, or deliberate attempts to extract data or bypass controls</td></tr>
+          <tr><td>Vendor-side incident</td><td>A vendor reports a breach, model change, or failure affecting an AI feature the organization uses</td></tr>
+          <tr><td>Unapproved use</td><td>An AI tool or feature in use that was never reviewed or recorded in the AI system inventory</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+    <section class="wide">
+      <h2>2. Severity levels</h2>
+      <p class="prose">Response times are placeholders. Set them to what your organization can actually staff.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Level</th><th>Criteria (any one is enough)</th><th>Initial response</th><th>Who is told</th></tr></thead>
+        <tbody>
+          <tr><td><span class="sev sev-high">Severity 1</span></td><td>Confirmed exposure of restricted data; harm to customers or individuals; likely legal or regulatory notification; agent acting outside scope with ongoing effect</td><td>Contain within <span class="placeholder">[target, e.g. hours]</span></td><td>Executive sponsor, Legal, Privacy, Security</td></tr>
+          <tr><td><span class="sev sev-med">Severity 2</span></td><td>Inaccurate or unfair output reached a decision or an external party but harm is limited; suspected data exposure under investigation</td><td>Triage within <span class="placeholder">[target]</span></td><td>AI system owner, Security, Privacy</td></tr>
+          <tr><td><span class="sev sev-low">Severity 3</span></td><td>Problem caught before it reached anyone; policy breach without data exposure; unapproved tool found</td><td>Triage within <span class="placeholder">[target]</span></td><td>AI system owner</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+    <section class="wide">
+      <h2>3. Roles</h2>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Role</th><th>Responsibility</th><th>Named person</th></tr></thead>
+        <tbody>
+          <tr><td>Incident lead</td><td>Runs the response, keeps the record, decides when to escalate</td><td class="blank"></td></tr>
+          <tr><td>AI system owner</td><td>Knows the system; authorizes containment such as switching a feature off</td><td class="blank"></td></tr>
+          <tr><td>Security</td><td>Investigates misuse and attacks; revokes credentials and access; preserves logs</td><td class="blank"></td></tr>
+          <tr><td>Privacy and Legal</td><td>Decide whether notification obligations apply, under law or contract; advise on wording</td><td class="blank"></td></tr>
+          <tr><td>Vendor contact</td><td>Engages the vendor when a purchased AI feature is involved</td><td class="blank"></td></tr>
+          <tr><td>Communications</td><td>Prepares any external or staff communication</td><td class="blank"></td></tr>
+          <tr><td>Executive sponsor</td><td>Accepts residual risk and approves return to service for Severity 1</td><td class="blank"></td></tr>
+        </tbody>
+      </table></div>
+    </section>
+    <section class="prose">
+      <h2>4. Detect and report</h2>
+      <ul class="checklist">
+        <li>Anyone can report through <span class="placeholder">[reporting channel]</span> without needing to be sure it is an incident.</li>
+        <li>The report captures what happened, which AI system, when, who was affected, and any screenshots or outputs.</li>
+        <li>The incident lead acknowledges the report and opens an incident record.</li>
+      </ul>
+      <h2>5. Triage</h2>
+      <ul class="checklist">
+        <li>Confirm whether it is an AI incident and which type.</li>
+        <li>Assign a severity level.</li>
+        <li>Identify the AI system owner and check the AI system inventory entry.</li>
+        <li>Decide who must be told now, using the severity table.</li>
+      </ul>
+      <h2>6. Contain</h2>
+      <ul class="checklist">
+        <li>Stop further harm first, investigate second.</li>
+        <li>Switch off the affected feature, tool, or integration, or restrict it to a safe mode.</li>
+        <li>For agents: disable or revoke the non-human identity and its credentials.</li>
+        <li>Recall or correct affected outputs where possible.</li>
+        <li>Preserve evidence: logs, prompts, outputs, configuration, and version information. Do not delete anything during containment.</li>
+      </ul>
+      <h2>7. Investigate</h2>
+      <ul class="checklist">
+        <li>Establish what happened and when it started.</li>
+        <li>Determine scope: how many people, records, or decisions were affected.</li>
+        <li>Identify the cause: data, model or vendor change, configuration, access, misuse, or an untested use.</li>
+        <li>Check whether the same weakness exists in other AI systems.</li>
+      </ul>
+      <h2>8. Notify</h2>
+      <ul class="checklist">
+        <li>Privacy and Legal decide whether any law, regulation, or contract requires notification, and to whom.</li>
+        <li>Notify affected individuals, customers, regulators, or the vendor as required and as appropriate.</li>
+        <li>Keep a record of who was notified, when, and what was said.</li>
+      </ul>
+      <h2>9. Recover</h2>
+      <ul class="checklist">
+        <li>Agree the fix and the conditions for switching the system back on.</li>
+        <li>Confirm the fix works before full return to service, for example in a limited pilot.</li>
+        <li>The executive sponsor approves return to service for Severity 1 incidents.</li>
+      </ul>
+      <h2>10. Learn</h2>
+      <ul class="checklist">
+        <li>Hold a post-incident review within <span class="placeholder">[number]</span> days of closure.</li>
+        <li>Update the risk register, AI system inventory, controls, and training based on what was found.</li>
+        <li>Track actions to completion with named owners and dates.</li>
+      </ul>
+      <h2>Incident record</h2>
+      <div class="table-wrap"><table class="form"><tbody>
+        <tr><th scope="row">Incident ID</th><td class="blank"></td></tr>
+        <tr><th scope="row">Reported by / date and time</th><td class="blank"></td></tr>
+        <tr><th scope="row">AI system and inventory ID</th><td class="blank"></td></tr>
+        <tr><th scope="row">Type</th><td class="blank"></td></tr>
+        <tr><th scope="row">Severity</th><td>☐ 1 &nbsp; ☐ 2 &nbsp; ☐ 3</td></tr>
+        <tr><th scope="row">Description</th><td class="blank"></td></tr>
+        <tr><th scope="row">Containment actions and time</th><td class="blank"></td></tr>
+        <tr><th scope="row">People, records, or decisions affected</th><td class="blank"></td></tr>
+        <tr><th scope="row">Cause</th><td class="blank"></td></tr>
+        <tr><th scope="row">Notifications made</th><td class="blank"></td></tr>
+        <tr><th scope="row">Return-to-service decision (who, when)</th><td class="blank"></td></tr>
+        <tr><th scope="row">Post-incident actions (owner, due date)</th><td class="blank"></td></tr>
+      </tbody></table></div>
+      <h2>Post-incident review questions</h2>
+      <ul>
+        <li>How was the incident detected, and could it have been detected sooner?</li>
+        <li>Was the system in the AI system inventory, and was its risk tier correct?</li>
+        <li>Which control should have prevented this, and why did it not?</li>
+        <li>Did containment work quickly enough? What slowed it down?</li>
+        <li>Were the right people involved at the right time?</li>
+        <li>What will change, who owns each change, and by when?</li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="inner">
+      <p>&copy; 2026 John Fletcher, Fletcher Consulting Group.</p>
+
+    </div>
+  </footer>
+</body>
+</html>
