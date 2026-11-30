@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vendor AI Due Diligence (Hypothetical) | John Fletcher</title>
+  <meta name="description" content="Hypothetical case study: due diligence on AI features added to an HR recruiting platform before contract renewal, with a feature-by-feature recommendation, risk register, and contract requirements.">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <a class="brand" href="../index.html">John Fletcher <span>| Fletcher Consulting Group</span></a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../case-studies.html" aria-current="page">Case studies</a></li>
+          <li><a href="../templates.html">Templates</a></li>
+          <li><a href="../about.html">About</a></li>
+          <li><a href="../resume/John-Fletcher-Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a></li>
+          <li><a href="https://www.linkedin.com/in/jfletcher/">LinkedIn</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="notice" role="note">
+      <strong>Hypothetical example created for portfolio purposes.</strong>
+      The company, vendor, people, figures, and findings below are invented to demonstrate a review method. They do not describe a real organization or a specific vendor product.
+    </div>
+
+    <h1>Vendor AI Due Diligence: AI Features in an HR Platform Before Contract Renewal</h1>
+    <p class="lede">A company&rsquo;s recruiting platform vendor has added AI features and wants them included in the renewal. This review answers which features, if any, the company should turn on, and what the contract must say first.</p>
+
+    <dl class="profile">
+      <dt>Client</dt><dd>"The Company": regional financial services firm, about 1,500 employees, hiring in several US states (hypothetical)</dd>
+      <dt>Requested by</dt><dd>Chief Human Resources Officer (CHRO)</dd>
+      <dt>Decision owners</dt><dd>CHRO and General Counsel, with Procurement</dd>
+      <dt>Review type</dt><dd>Third-party AI due diligence ahead of a three-year renewal (about three weeks of effort)</dd>
+      <dt>Inputs</dt><dd>Vendor questionnaire responses, product documentation, current contract and data processing agreement, demo of each AI feature, interviews with recruiting, HR systems, legal, privacy, and security staff</dd>
+    </dl>
+
+    <div class="callout"><p><strong>How to read this.</strong> The point of this case is that "the vendor added AI" is not one decision. Each feature is judged separately by what it does to people, and the contract is treated as the main control because the Company cannot inspect the vendor&rsquo;s models directly. Start with the feature-by-feature recommendation, then check that each contract requirement traces to a specific risk. The company, vendor, and figures are invented.</p></div>
+
+    <nav class="toc" aria-label="Contents">
+      <strong>Contents</strong>
+      <ol>
+        <li><a href="#summary">Executive summary</a></li>
+        <li><a href="#profile">Vendor and feature profile</a></li>
+        <li><a href="#findings">Due diligence findings</a></li>
+        <li><a href="#risks">Risk register</a></li>
+        <li><a href="#requirements">Contract and control requirements</a></li>
+        <li><a href="#monitoring">Monitoring through the contract term</a></li>
+        <li><a href="#nist">NIST AI RMF mapping notes</a></li>
+        <li><a href="#limits">Assumptions and limitations</a></li>
+      </ol>
+    </nav>
+
+    <section class="prose">
+      <h2 id="summary">1. Executive summary</h2>
+      <div class="callout">
+        <p><strong>Recommendation: Renew the platform contract, with AI features enabled selectively and only after the contract changes below are agreed.</strong></p>
+        <p>Enable the two low-impact features now. Keep candidate ranking and interview summarization switched off for this contract cycle, and revisit ranking only when the vendor provides bias testing evidence that Legal and HR have reviewed.</p>
+      </div>
+      <p><strong>Why renew at all:</strong> The core platform works, switching vendors mid-hiring-season would be costly, and none of the AI features are required to use it. The renewal is also the Company&rsquo;s best moment of leverage to get AI-specific terms into the contract.</p>
+      <p><strong>Why not enable everything:</strong> Candidate ranking influences who gets an interview, which makes it an employment decision tool. That carries legal exposure in some jurisdictions and a real risk of unfair outcomes. The vendor has not yet provided bias testing results for the Company&rsquo;s job types. Interview summarization creates new sensitive records from recorded conversations, and the Company has no consent process or retention rule for them yet.</p>
+    </section>
+
+    <section class="wide">
+      <h3>Decision by feature</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Feature</th><th>What it does</th><th>Effect on people</th><th>Decision</th></tr></thead>
+          <tbody>
+            <tr><td>Job description drafting</td><td>Generates draft job postings from a role title and notes</td><td>Indirect; reviewed before posting</td><td><span class="sev sev-low">Enable</span> with existing review</td></tr>
+            <tr><td>Candidate FAQ chatbot</td><td>Answers candidate questions about roles and process from approved content</td><td>Low; informational</td><td><span class="sev sev-low">Enable</span> with disclosure and handoff to a person</td></tr>
+            <tr><td>Candidate match scoring and ranking</td><td>Scores and orders applicants against job requirements</td><td>High; shapes who is interviewed</td><td><span class="sev sev-high">Do not enable</span> this cycle; revisit on evidence</td></tr>
+            <tr><td>Interview recording summaries</td><td>Records video interviews and produces AI summaries for hiring managers</td><td>High; new sensitive records, accuracy risk</td><td><span class="sev sev-high">Do not enable</span> this cycle</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="prose">
+      <h3>Conditions before renewal is signed</h3>
+      <ol>
+        <li>Contract amendments in Section 5 agreed, in particular no cross-customer training on Company data, notice of AI changes, and AI subprocessor disclosure.</li>
+        <li>Ranking and interview summarization confirmed off at the account level, and new AI features set to off by default.</li>
+        <li>Legal review of whether any enabled feature is subject to automated employment decision tool rules in the states where the Company hires.</li>
+        <li>Chatbot content limited to an approved knowledge set, with a visible statement that candidates are talking to an automated assistant.</li>
+      </ol>
+      <h3>What would change the ranking decision</h3>
+      <p>Vendor-provided bias testing results covering the Company&rsquo;s main job families, a description of the model&rsquo;s inputs (and confirmation of what it does not use), a legal applicability review, and an internal plan for adverse impact monitoring. With all four, ranking could be piloted in one job family with scores hidden from first-pass review.</p>
+    </section>
+
+    <section class="prose">
+      <h2 id="profile">2. Vendor and feature profile</h2>
+      <div class="table-wrap">
+        <table class="form"><tbody>
+          <tr><th scope="row">System</th><td>Cloud applicant tracking and recruiting platform (SaaS), in use for four years</td></tr>
+          <tr><th scope="row">AI provided by</th><td>Vendor, using a mix of its own models and a third-party large language model provider for text generation</td></tr>
+          <tr><th scope="row">Business owner</th><td>Talent Acquisition Director</td></tr>
+          <tr><th scope="row">Technical owner</th><td>HR Systems Manager</td></tr>
+          <tr><th scope="row">Data involved</th><td>Applicant resumes and profiles, application answers, recruiter notes, job requisitions; for interview summaries, audio and video recordings</td></tr>
+          <tr><th scope="row">People affected</th><td>Job applicants (external), recruiters and hiring managers (internal)</td></tr>
+          <tr><th scope="row">Annual applicant volume</th><td>Roughly 20,000 applications across about 400 requisitions (hypothetical)</td></tr>
+          <tr><th scope="row">Current controls</th><td>SSO, role-based access, existing data processing agreement (pre-dates the AI features), annual vendor security report</td></tr>
+        </tbody></table>
+      </div>
+    </section>
+
+    <section class="prose">
+      <h2 id="findings">3. Due diligence findings</h2>
+      <ol>
+        <li><strong>The current contract does not address AI.</strong> The data processing agreement was signed before the AI features existed. It is silent on model training, AI subprocessors, and notice of new AI functionality.</li>
+        <li><strong>The vendor&rsquo;s training terms are ambiguous.</strong> The questionnaire answer said customer data is used "to improve the service". On follow-up, the vendor could not confirm in writing whether that includes models shared across customers.</li>
+        <li><strong>Bias testing evidence is general, not specific.</strong> The vendor provided a summary statement that ranking was "tested for fairness" but no methodology, groups tested, results, or date. It offered a more detailed report under NDA, which had not arrived by the end of the review.</li>
+        <li><strong>AI features are switched on by default for new releases.</strong> Two of the four features were already visible to recruiters in a preview mode, although not yet in use.</li>
+        <li><strong>A third-party model provider is involved but not listed.</strong> Text generation uses an external model provider that does not appear on the current subprocessor list.</li>
+        <li><strong>Logging is adequate for the admin side.</strong> The platform records which user enabled or used each AI feature, and these logs can be exported.</li>
+      </ol>
+    </section>
+
+    <section class="wide">
+      <h2 id="risks">4. Risk register</h2>
+      <p class="prose">Ratings are qualitative, based on documentation and interviews rather than testing. Residual ratings assume the recommendations in this review are implemented, including keeping two features disabled.</p>
+      <div class="table-wrap">
+        <table>
+          <caption>Risk register: HR platform AI features (hypothetical)</caption>
+          <thead><tr><th>ID</th><th>Risk</th><th>Likelihood</th><th>Impact</th><th>Inherent</th><th>Owner</th><th>Key controls</th><th>Residual</th></tr></thead>
+          <tbody>
+            <tr><td>R1</td><td>Candidate ranking produces systematically different results for protected groups, leading to discriminatory hiring outcomes</td><td>Medium</td><td>High</td><td><span class="sev sev-high">High</span></td><td>CHRO</td><td>Ranking feature not enabled until vendor bias testing reviewed; adverse impact monitoring if later enabled</td><td><span class="sev sev-low">Low</span> (while disabled)</td></tr>
+            <tr><td>R2</td><td>Use of an automated tool in hiring triggers legal obligations (for example, bias audits or candidate notice) that the Company has not met</td><td>Medium</td><td>High</td><td><span class="sev sev-high">High</span></td><td>General Counsel</td><td>Legal applicability review before enabling any feature that scores or ranks candidates; candidate notice where required</td><td><span class="sev sev-low">Low</span></td></tr>
+            <tr><td>R3</td><td>Recruiters over-rely on AI match scores and stop reviewing candidates the tool ranks low</td><td>High</td><td>Medium</td><td><span class="sev sev-high">High</span></td><td>Talent Acquisition Director</td><td>Ranking not enabled this cycle; if enabled later, scores hidden from first-pass review or shown with mandatory full-list review</td><td><span class="sev sev-low">Low</span> (while disabled)</td></tr>
+            <tr><td>R4</td><td>Vendor uses Company candidate and employee data to train or improve models shared with other customers</td><td>Medium</td><td>High</td><td><span class="sev sev-high">High</span></td><td>General Counsel</td><td>Contract term prohibiting use of Company data for cross-customer training without written opt-in</td><td><span class="sev sev-low">Low</span></td></tr>
+            <tr><td>R5</td><td>Interview recordings and AI summaries capture sensitive personal information and create new records subject to retention and discovery</td><td>High</td><td>Medium</td><td><span class="sev sev-high">High</span></td><td>Privacy Lead</td><td>Interview recording and summarization not enabled this cycle</td><td><span class="sev sev-low">Low</span> (while disabled)</td></tr>
+            <tr><td>R6</td><td>Candidate-facing chatbot gives inaccurate information about roles, pay, or process</td><td>Medium</td><td>Medium</td><td><span class="sev sev-med">Medium</span></td><td>Talent Acquisition Director</td><td>Chatbot limited to approved content; disclosure that it is automated; route to a person on request; monthly transcript sample</td><td><span class="sev sev-low">Low</span></td></tr>
+            <tr><td>R7</td><td>AI-drafted job descriptions include biased or exclusionary language, or inaccurate requirements</td><td>Medium</td><td>Low</td><td><span class="sev sev-med">Medium</span></td><td>Talent Acquisition Director</td><td>Recruiter and hiring manager review before posting; existing inclusive-language check applied</td><td><span class="sev sev-low">Low</span></td></tr>
+            <tr><td>R8</td><td>Vendor changes or adds AI features mid-term without notice, bypassing this review</td><td>High</td><td>Medium</td><td><span class="sev sev-high">High</span></td><td>HR Systems Manager</td><td>Contract term requiring advance notice of material AI changes; new AI features off by default; quarterly release review</td><td><span class="sev sev-med">Medium</span></td></tr>
+            <tr><td>R9</td><td>Vendor uses AI subprocessors (for example, a model provider) not covered by the existing data processing agreement</td><td>Medium</td><td>Medium</td><td><span class="sev sev-med">Medium</span></td><td>Procurement Lead</td><td>Updated subprocessor list including AI model providers; notice and objection rights</td><td><span class="sev sev-low">Low</span></td></tr>
+            <tr><td>R10</td><td>The Company cannot explain to a candidate or regulator how an AI feature influenced a hiring decision</td><td>Medium</td><td>Medium</td><td><span class="sev sev-med">Medium</span></td><td>HR Systems Manager</td><td>Admin audit logs retained; vendor documentation of feature logic and inputs; decision records kept by recruiters</td><td><span class="sev sev-low">Low</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="prose meta">R8 stays at Medium residual risk: contract terms reduce but do not remove the chance of unannounced changes in a SaaS product. The quarterly release review is the backstop.</p>
+    </section>
+
+    <section class="wide">
+      <h2 id="requirements">5. Contract and control requirements</h2>
+      <p class="prose">With a vendor-hosted AI feature, the Company cannot inspect or test the model directly. The contract and the vendor&rsquo;s evidence are therefore the primary controls, supported by internal configuration and review.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Requirement</th><th>Type</th><th>Addresses</th><th>Owner</th></tr></thead>
+          <tbody>
+            <tr><td>Company data may not be used to train or improve models used for other customers without the Company&rsquo;s written opt-in</td><td>Contract</td><td>R4</td><td>General Counsel</td></tr>
+            <tr><td>Advance written notice of new or materially changed AI features; new AI features off by default for the Company&rsquo;s account</td><td>Contract</td><td>R8</td><td>Procurement Lead</td></tr>
+            <tr><td>Subprocessor list updated to include AI model providers, with notice of changes and a right to object</td><td>Contract</td><td>R9</td><td>Procurement Lead</td></tr>
+            <tr><td>On request, documentation of each AI feature&rsquo;s purpose, inputs, known limitations, and testing performed</td><td>Contract</td><td>R1, R10</td><td>HR Systems Manager</td></tr>
+            <tr><td>For any feature that scores or ranks candidates: bias testing results relevant to the Company&rsquo;s job families, refreshed at least annually, and cooperation with any legally required audit</td><td>Contract</td><td>R1, R2</td><td>General Counsel</td></tr>
+            <tr><td>Notification of AI-related incidents affecting Company data or candidates within an agreed timeframe</td><td>Contract</td><td>R4, R6</td><td>General Counsel</td></tr>
+            <tr><td>Retention and deletion of AI-generated content (chat transcripts, summaries) aligned to the Company&rsquo;s records policy</td><td>Contract</td><td>R5, R10</td><td>Privacy Lead</td></tr>
+            <tr><td>Ranking and interview summarization disabled at account level; change requires CHRO and General Counsel approval</td><td>Configuration</td><td>R1, R3, R5</td><td>HR Systems Manager</td></tr>
+            <tr><td>Chatbot restricted to approved content, discloses that it is automated, and offers a route to a person</td><td>Configuration</td><td>R6</td><td>Talent Acquisition Director</td></tr>
+            <tr><td>AI-drafted job descriptions reviewed by recruiter and hiring manager before posting</td><td>Process</td><td>R7</td><td>Talent Acquisition Director</td></tr>
+            <tr><td>Legal applicability review of automated employment decision tool rules in hiring states, repeated before any scoring feature is enabled</td><td>Process</td><td>R2</td><td>General Counsel</td></tr>
+            <tr><td>Each platform AI feature recorded in the AI system inventory with an owner and review date</td><td>Governance</td><td>All</td><td>HR Systems Manager</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="prose"><strong>Fallback if the vendor will not agree to the training term:</strong> renew the core platform for one year instead of three, keep all generative features off, and run a market review of alternatives before the next renewal.</p>
+    </section>
+
+    <section class="wide">
+      <h2 id="monitoring">6. Monitoring through the contract term</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Activity</th><th>Frequency</th><th>Owner</th><th>Escalate if</th></tr></thead>
+          <tbody>
+            <tr><td>Review vendor release notes for new or changed AI features; confirm new features are off</td><td>Quarterly, and on each major release</td><td>HR Systems Manager</td><td>Any AI feature found enabled without approval</td></tr>
+            <tr><td>Sample chatbot transcripts for accuracy and appropriate handoff</td><td>Monthly for 3 months, then quarterly</td><td>Talent Acquisition Director</td><td>Any incorrect statement about pay, eligibility, or process</td></tr>
+            <tr><td>Check AI subprocessor list against the contract</td><td>Quarterly</td><td>Procurement Lead</td><td>Unannounced new AI subprocessor</td></tr>
+            <tr><td>Review admin logs of AI feature use</td><td>Quarterly</td><td>HR Systems Manager</td><td>Use of a disabled feature, or use outside recruiting roles</td></tr>
+            <tr><td>Reassess ranking feature against the evidence criteria in Section 1</td><td>When vendor evidence arrives, and at mid-term</td><td>CHRO, General Counsel</td><td>Not applicable: this is a decision point</td></tr>
+            <tr><td>Full re-review of vendor AI features</td><td>Annually, and 6 months before renewal</td><td>HR Systems Manager</td><td>Not applicable</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="wide">
+      <h2 id="nist">7. NIST AI RMF mapping notes</h2>
+      <p class="prose">The NIST AI Risk Management Framework (AI RMF 1.0) treats risks from third-party AI, including AI embedded in purchased software, as part of an organization&rsquo;s AI risk management, not as a separate topic. This review lines up with its four functions as follows. Specific subcategory identifiers are intentionally not cited.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Function</th><th>Where it appears in this review</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Govern</strong></td><td>Named decision owners; contract terms as third-party controls; inventory entries for each AI feature; approval required to enable restricted features</td></tr>
+            <tr><td><strong>Map</strong></td><td>Feature-by-feature profile of purpose, data, and effect on people; identification of applicants as an affected group with no direct relationship to the vendor</td></tr>
+            <tr><td><strong>Measure</strong></td><td>Requirement for vendor bias testing evidence; chatbot transcript sampling; admin log review</td></tr>
+            <tr><td><strong>Manage</strong></td><td>Decision not to enable two features; evidence criteria for revisiting ranking; release review; fallback to a one-year renewal</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="prose">
+      <h2 id="limits">8. Assumptions and limitations</h2>
+      <ul>
+        <li>The review relied on vendor documentation and demonstrations. No independent testing of the AI features was performed.</li>
+        <li>This is not legal advice. Rules on automated tools in hiring differ by jurisdiction and are changing, and General Counsel owns the applicability assessment.</li>
+        <li>Contract requirements are stated as outcomes, not clause language. Legal and Procurement would draft the actual terms.</li>
+        <li>Only the four AI features presented by the vendor at review time are covered. Features released later fall under the release review in Section 6.</li>
+      </ul>
+      <p class="meta">Related templates: <a href="../templates/ai-system-inventory.html">AI system inventory</a> · <a href="../templates/risk-register.html">Risk register</a> · <a href="../templates/data-classification-outline.html">Data classification outline</a></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="inner">
+      <p>&copy; 2026 John Fletcher, Fletcher Consulting Group.</p>
+      <p>Hypothetical example created for portfolio purposes. Not a description of a real organization or vendor.</p>
+    </div>
+  </footer>
+</body>
+</html>
