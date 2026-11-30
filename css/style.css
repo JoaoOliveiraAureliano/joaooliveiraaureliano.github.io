@@ -256,3 +256,16 @@ blockquote.excerpt {
   color: var(--text);
 }
 blockquote.excerpt p { margin: 0.75rem 0; }
+
+/* ---------- Button ---------- */
+a.button {
+  display: inline-block;
+  background: var(--accent);
+  color: #fff;
+  padding: 0.55rem 1.1rem;
+  border-radius: var(--radius);
+  text-decoration: none;
+  font-weight: 600;
+  margin-right: 0.5rem;
+}
+a.button:hover { filter: brightness(1.1); }

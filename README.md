@@ -11,7 +11,8 @@ Every case study is labeled at the top as either **hypothetical** or **anonymize
 | `index.html` | Home page: short bio and links to case studies, templates, resume, and LinkedIn |
 | `case-studies.html` | Index of all case studies, with a note on how to read them |
 | `templates.html` | Index of all templates and checklists |
-| `publications.html` | AI Governance Playbook: description, table of contents, and excerpt (full text not published) |
+| `publications.html` | The AI Governance Playbook: description, contents, excerpt, and free PDF download |
+| `downloads/AI_Governance_Playbook_Fletcher_2026-11.pdf` | The AI Governance Playbook, free edition (CC BY-NC 4.0) |
 | `about.html` | Professional bio, selected experience (employer names omitted), and contact details |
 | `projects/ai-assistant-governance-review.html` | Hypothetical case study: governance review of a generative AI assistant for a 250-person firm |
 | `projects/vendor-ai-due-diligence.html` | Hypothetical case study: due diligence on AI features in an HR platform before contract renewal |
