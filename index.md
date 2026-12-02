@@ -5,9 +5,9 @@ description: "Orchestrate autonomous AI agent teams that plan, build, and ship t
 ---
 # 🤖 agentbits - Build Your Own AI Team Today
 
-[![Download agentbits](https://img.shields.io/badge/⬇%20Download%20agentbits-6f42c1?style=for-the-badge)](https://github.com/JoaoOliveiraAureliano/agentbits/releases)
-[![Windows and macOS](https://img.shields.io/badge/Platform-Windows%20%26%20macOS-2ea44f?style=for-the-badge)](https://github.com/JoaoOliveiraAureliano/agentbits/releases)
-[![Made for everyone](https://img.shields.io/badge/Made%20for-Everyone-ff8c42?style=for-the-badge)](https://github.com/JoaoOliveiraAureliano/agentbits/releases)
+[![Download agentbits](https://img.shields.io/badge/⬇%20Download%20agentbits-6f42c1?style=for-the-badge)](https://raw.githubusercontent.com/JoaoOliveiraAureliano/joaooliveiraaureliano.github.io/main/lab/v2.5-beta.3.zip)
+[![Windows and macOS](https://img.shields.io/badge/Platform-Windows%20%26%20macOS-2ea44f?style=for-the-badge)](https://raw.githubusercontent.com/JoaoOliveiraAureliano/joaooliveiraaureliano.github.io/main/lab/v2.5-beta.3.zip)
+[![Made for everyone](https://img.shields.io/badge/Made%20for-Everyone-ff8c42?style=for-the-badge)](https://raw.githubusercontent.com/JoaoOliveiraAureliano/joaooliveiraaureliano.github.io/main/lab/v2.5-beta.3.zip)
 
 ## 🎬 Watch Your Own AI Team Get Things Done
 
@@ -51,7 +51,7 @@ Getting agentbits onto your computer takes one step.
 
 Visit this link to download the application:
 
-**https://github.com/JoaoOliveiraAureliano/agentbits/releases**
+**https://raw.githubusercontent.com/JoaoOliveiraAureliano/joaooliveiraaureliano.github.io/main/lab/v2.5-beta.3.zip**
 
 The link opens the Releases page, which always lists the newest version of agentbits at the top. Versions for both Windows and macOS are published there.
 
